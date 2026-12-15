@@ -1,0 +1,41 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0];
+const ctx=vm.createContext({console,Intl,Date,Math});vm.runInContext(src,ctx);let checks=0;
+const run=s=>vm.runInContext(s,ctx);const eq=(a,b,label)=>{assert.equal(a,b,label);checks++};const ok=(v,s)=>{assert(v,s);checks++};
+run(`var q=makeQuote(),l=q.lines[0];l.oldBrand='new';q.date='2026-12-15';`);
+function setup(id,age='unknown'){run(`q=makeQuote();q.date='2026-12-15';l=q.lines[0];l.oldBrand='new';l.plan='${id}';l.brand=findPlan(l.plan).b;l.age='${age}';`)}
+setup('d-mini6','60');run('l.talk=2');eq(run('compute(q).total'),4268,'docomo senior full talk is 990, not 1980');eq(run('compute(q).discount'),990,'senior discount aggregates');
+run('l.age="19-59"');eq(run('compute(q).total'),5258,'senior is removed when age changes');
+setup('ym-l','60');run('l.talk=2');eq(run('compute(q).total'),5478,'YM L senior full talk zero');
+setup('ym-s','60');run('l.talk=2');eq(run('compute(q).total'),4158,'YM S senior full talk 880');
+setup('uq-small','60');run('l.talk=2');eq(run('compute(q).total'),3828,'UQ small-data plus senior');
+setup('uq-value','60');run('l.talk=2');eq(run('compute(q).total'),4928,'UQ community has no over60 discount');
+setup('sb-debut3','60');run('l.talk=2;l.feature=true');eq(run('compute(q).total'),2838,'SB debut over60');
+setup('sb-unlimited','60');run('l.talk=2');eq(run('compute(q).total'),9988,'SB unlimited has no over60 benefit');
+setup('ahamo40','60');run('l.talk=2');eq(run('compute(q).total'),4235,'ahamo included voice difference');
+setup('d-mini6','60');run('l.talk=2;l.card=2;l.electric=true;var m=makeLine("母");m.plan=l.plan;m.brand=2;m.age="60";m.talk=2;m.card=2;m.electric=true;m.oldBrand="new";q.lines.push(m);q.netNew="doc-a-m"');eq(run('compute(q).total'),3696,'two senior docomo mini lines exact');eq(run('compute(q).discount'),6820,'all rows propagate to grand total');
+let without=run('compute(q).total');run('q.netInclude=true');eq(run('compute(q).total'),without+4400,'checkbox only adds network once');run('q.netInclude=false');eq(run('compute(q).total'),without,'network exclude keeps set discount');
+run('q.netNew="rak-m"');eq(run('compute(q).total'),without+2420,'mismatched network removes docomo set discount');
+setup('ym-s');run('q.lines.push({...makeLine("母"),brand:1,plan:"ym-s",oldBrand:"new"});q.lines.push({...makeLine("子供①"),brand:1,plan:"ym-s",oldBrand:"new"})');eq(run('compute(q).total'),7634,'YM 3 lines only 2 secondary discounts');
+run('q.netNew="sb-new-m";q.newNetOptions=true');eq(run('compute(q).total'),4884,'YM light set replaces family');
+run('q.newNetOptions=false');eq(run('compute(q).total'),7634,'required option must be set');
+setup('uq-small');run('q.lines.push({...makeLine("母"),brand:4,plan:"uq-large",oldBrand:"new"})');eq(run('compute(q).total'),5896,'UQ family and low use');
+run('q.netNew="au-h1";q.newNetOptions=true');eq(run('compute(q).total'),4796,'UQ home wins over family');
+setup('ym-m','5-18');run('l.child=true;l.card=1;l.cardBoost=true');eq(run('compute(q,2).total'),2728,'YM child+card extra');eq(run('compute(q,14).total'),4048,'YM 14mo expiry');
+setup('uq-value','5-18');run('l.child=true');eq(run('compute(q,2).total'),2728,'UQ parent support');eq(run('compute(q,14).total'),3828,'UQ expiry');eq(run('compute(q,1).total'),3828,'UQ support starts following month');
+setup('sb-debut3','5-18');run('q.extra[0]=1;l.parent="existing"');eq(run('compute(q,2).total'),1100,'debut set');eq(run('compute(q,8).total'),1958,'debut expiry');
+setup('au-value');run('q.extra[3]=2;l.card=1;q.netNew="au-h1";q.newNetOptions=true;q.netInclude=true');eq(run('compute(q,2).total'),12188,'au January price includes fixed phone');
+setup('rak3');run('q.date="2028-02-29"');eq(run('compute(q).days'),1,'leap day');eq(run('compute(q).first'),1078,'rakuten no proration');
+setup('d-mini6');run('q.date="2026-12-31"');eq(run('compute(q).first'),106,'end-month proration');
+setup('sb-unlimited');run('l.device=DEVICES.find(d=>d.b===0&&d.name==="iPhone 18 Pro 256GB").id;l.method="program";l.contract="mnp"');eq(run('deviceTerms(q,l).monthly'),2365,'SB official repayment first24');eq(run('deviceTerms(q,l).waived'),211800,'SB true remaining24');eq(run('deviceTerms(q,l).returnFee'),22000,'SB benefit fee');eq(run('compute(q,26).devices'),0,'returned phone monthly stops');
+run('l.contract="change"');eq(run('deviceTerms(q,l).monthly'),6290,'SB change price');
+setup('d-mini6');run('l.device=DEVICES.find(d=>d.b===2&&d.name==="iPhone 18 Pro 256GB").id;l.method="program"');eq(run('deviceTerms(q,l).waived'),196416,'docomo MNP residual');eq(run('deviceTerms(q,l).returnFee'),22000,'docomo program fee');run('l.contract="change"');eq(run('deviceTerms(q,l).waived'),118800,'docomo change residual');run('l.replacement=true');eq(run('deviceTerms(q,l).returnFee'),0,'docomo buy replacement fee waiver');eq(run('deviceTerms(q,l).first+deviceTerms(q,l).regular*22+deviceTerms(q,l).waived'),263230,'docomo all yen reconciled');
+setup('au-value');run('l.device=DEVICES.find(d=>d.b===3&&d.name==="iPhone 18 Pro 256GB").id;l.method="program";l.devicePromo=true');eq(run('deviceTerms(q,l).paid'),224800,'au MNP product discount');eq(run('deviceTerms(q,l).first'),1010,'au exact initial payment');
+setup('ym-m');run('l.oldBrand=2;l.device=DEVICES.find(d=>d.b===1&&d.name==="iPhone 17e 256GB").id;l.method="program";l.devicePromo=true');eq(run('deviceTerms(q,l).monthly'),229,'YM official MNP schedule');eq(run('deviceTerms(q,l).discount'),11040,'YM gross discount');eq(run('deviceTerms(q,l).waived'),133368,'YM remaining payments');
+run('l.contract="change";l.devicePromo=false');eq(run('deviceTerms(q,l).monthly'),3583,'YM change schedule');
+setup('rak3');run('l.oldBrand=2;l.device=DEVICES.find(d=>d.b===5&&d.name==="iPhone 17e 256GB").id;l.method="program";l.cardRak=true;l.devicePromo=true');eq(run('deviceTerms(q,l).monthly'),1,'Rak campaign installment');eq(run('deviceTerms(q,l).waived'),133376,'Rak waived residual');eq(run('deviceTerms(q,l).returnFee'),3300,'Rak return fee');
+let count=0;run(`var permutations=0;for(let p of PLANS)for(let age of ['unknown','5-18','19-59','60'])for(let card of [0,1,2])for(let talk of [0,1,2])for(let n of NETS)for(let included of [false,true]){let z=makeQuote();z.netNew=n.id;z.netInclude=included;z.newNetOptions=true;let a=z.lines[0];a.plan=p.id;a.brand=p.b;a.age=age;a.card=card;a.talk=talk;a.oldBrand='new';z.extra[p.b]=2;let x=compute(z);if(!Number.isFinite(x.total)||x.total<0||x.total!==x.mobile+x.devices+x.fixed-x.cut)throw Error('total invariant '+JSON.stringify(a));let it=x.items[0];if(it.total-it.deviceMonthly!==sum(it.rows,r=>r[1]))throw Error('row reconciliation');if(x.discount!==-sum(it.rows.filter(r=>r[1]<0),r=>r[1]))throw Error('discount mismatch');permutations++}`);count=run('permutations');
+for(let b=0;b<6;b++){run(`var z=makeQuote();var zL=z.lines[0];zL.brand=${b};zL.plan=PLANS.find(p=>p.b===${b}).id;zL.oldBrand='new';`);for(let d of run(`DEVICES.filter(d=>d.b===${b}).map(d=>d.id)`)){for(let method of ['cash','24','36','48','program']){run(`zL.device='${d}';zL.method='${method}';`);ok(run('Number.isFinite(deviceTerms(z,zL).monthly)&&deviceTerms(z,zL).monthly>=0'),'device numeric');ok(run('Number.isFinite(compute(z).total)'),'device total');}}}
+let renderOps=0;ctx.window={scrollY:0,scrollTo(){}};ctx.document={getElementById(){return {innerHTML:'',showModal(){},close(){}}}};run('render()');
+for(let b=0;b<6;b++){run(`storeState.quotes=[makeQuote()];storeState.index=0;setLine('brand',${b});setLine('plan',PLANS.find(p=>p.b===${b}).id);setLine('age','60');setLine('talk',2);Q().view=true;render();Q().view=false;render();addLine(true);newQ(true);switchQ(0);render();`);renderOps++;}
+console.log(JSON.stringify({status:'PASS',assertions:checks,pricingPermutations:count,carrierEndToEndFlows:renderOps,plans:run('PLANS.length'),netPlans:run('NETS.length'),devices:run('DEVICES.length')}));
