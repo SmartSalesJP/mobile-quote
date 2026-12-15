@@ -1,0 +1,285 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartSales | 携帯料金シミュレーター</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152d46;font:15px/1.55 -apple-system,BlinkMacSystemFont,'Yu Gothic UI',Meiryo,sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;border:1px solid #ced9e5;border-radius:12px;padding:11px 15px;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:650;transition:background .15s}button:hover{border-color:#0c867d;background:#f3fffc}button:disabled{opacity:.5;pointer-events:none}button:focus-visible{outline:3px solid #e09e35}h1,h2,h3,p{margin:0}h2{font-size:19px}small,.sub,footer{color:#576d81;font-size:13px;font-weight:450}header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #dae3ec}header>div,.bar,.row,.logo,.flex{display:flex;align-items:center;gap:10px}header>div,.bar,.row{justify-content:space-between}header>div{max-width:1220px;margin:auto;padding:13px 24px}.logo{font:bold 22px Arial;letter-spacing:-.8px}.logo i{display:block;background:#087d72;color:white;padding:6px 9px;border-radius:10px;font-style:normal}.amount{font:bold 31px Arial;letter-spacing:-1px;line-height:1.1}.amount em{font:600 15px sans-serif;letter-spacing:0}.price{text-align:right;white-space:nowrap}.price small{display:block;font-size:12px}@media(max-width:440px){.price small{font-size:10px}.price{white-space:normal;max-width:53%}}.tabs{background:#eef2f7;border-radius:14px;padding:4px}.tabs button{border:0;color:#577086;padding:9px 20px;background:none}.tabs .on{background:white;color:#142f45;box-shadow:0 2px 5px #142f451a}main{max-width:1220px;margin:25px auto;padding:0 24px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}.box,.summary,.paper{border:1px solid #dce4ec;border-radius:19px;background:white;padding:23px;margin-bottom:16px;box-shadow:0 3px 7px #112b4704}.summary{position:sticky;top:104px}.hero{max-width:880px;margin:clamp(40px,11vh,140px) auto 0;text-align:center}.hero h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1px;margin:10px 0}.hero p{color:#526a7e}.tag{font-size:12px;letter-spacing:2px;color:#00796b;font-weight:bold}.brands,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brands{margin:36px auto;gap:22px}.brands button{text-align:left;position:relative;overflow:hidden;padding:32px;border-radius:24px;box-shadow:0 10px 30px #18345309;min-height:200px;border:1px solid #dfe6ee}.brands button:hover{box-shadow:0 0 0 2px currentColor}.brands b{display:block;font:bold 36px Arial;letter-spacing:-1.5px;margin:12px 0}.brands span{display:block;font-size:14px;color:#566c7d}.brands i{position:absolute;right:24px;bottom:25px;font-style:normal;font-size:22px}.brands button:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:currentColor;opacity:.055;top:-46px;right:-26px}.red{color:#bd1f42}.brands strong{display:block;margin-top:29px}.primary,.primary:hover{color:white;background:#087669;border-color:#087669}.primary:hover{background:#005f55}.wide{width:100%;margin-top:16px}.ghost{background:none;border:0;color:#52687b;padding:7px;font-size:13px}.rail{display:flex;gap:9px;overflow:auto;margin:14px 0 20px;padding:2px}.rail button{flex:none;text-align:left}.rail small,.choice small{display:block}.rail .chosen,.choice.chosen,.chosen{background:#ebfaf6;border-color:#087d72;box-shadow:inset 0 0 0 1px #087d72;color:#00675e}.choice{padding:13px 15px;text-align:left;min-width:0}.choice b{display:block;font:700 21px Arial;margin-top:5px}.choice b em{font:600 13px sans-serif}.choice span{display:block;margin-bottom:3px}.grid{margin-top:12px}.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.section{margin-top:20px}.bar{flex-wrap:wrap}.row{padding:8px 0;align-items:baseline;overflow-wrap:anywhere}.row>b{white-space:nowrap}.discount{color:#007669}.rule{border-top:1px solid #e3e8ef;margin:12px 0}.sum{background:#112e48;color:white;padding:22px;border-radius:16px;margin-bottom:14px}.sum small{color:#ccdde9}.sum .amount{font-size:43px;margin:6px 0}.summary .row{font-size:14px}.note{background:#eff6f8;padding:12px 15px;border-radius:10px;color:#37576a;font-size:13px;margin-top:14px}.notice{background:#fff3da;color:#855217}details summary{cursor:pointer;font-size:17px;font-weight:bold}details[open] summary{margin-bottom:15px}select{width:100%;margin-top:8px}footer{text-align:center;padding:15px 0 26px}a{color:#087669}.paper{max-width:920px;margin:0 auto}.paper .sum{text-align:center;padding:30px}.paper .amount{font-size:clamp(42px,7vw,70px)}.paper h2{margin-top:22px}.paper .item{border-bottom:1px solid #dae4ec;padding:12px 0;break-inside:avoid}.paper .row{padding:4px 0}.paper .big{font-size:20px;font-weight:bold}.paper .item .row:not(.big){color:#52687b;padding-left:12px}.paper .item .discount b{color:#007669}.paper .bar{margin-bottom:16px}dialog{border:none;width:min(94vw,490px);border-radius:20px;color:inherit;padding:25px}dialog::backdrop{background:#09203988}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;margin-top:6px}input,select{font-size:16px}.add{border-style:dashed;color:#007669}#pop .brands{grid-template-columns:1fr;margin:15px 0}#pop .brands button{min-height:0;padding:18px}#pop .brands b{font-size:25px;margin:0}#pop .brands strong{display:none}.error{color:#ae2840;font-weight:bold}.mini{font-size:13px}.wrap{flex-wrap:wrap}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.summary{position:static}.tabs button{padding:8px 12px}.logo{font-size:19px}main{padding:0 14px}.box{padding:18px}}
+@media(max-width:680px){header>div{flex-wrap:wrap;padding:10px 14px;gap:7px}.tabs{order:3;width:100%;display:flex}.tabs button{flex:1;font-size:14px}.amount{font-size:25px}.hero{margin-top:42px}.brands{grid-template-columns:1fr;margin:25px 0;gap:14px}.brands button{min-height:145px;padding:21px}.brands b{font-size:30px;margin:0 0 5px}.brands strong{margin-top:19px}.box,.paper,.summary{padding:15px;border-radius:15px}main{margin:14px auto;padding:0 10px}.choice{font-size:13px;padding:11px 9px}.choice b{font-size:18px}.choice small{font-size:12px}.grid{gap:7px}.triple .choice{padding:10px 6px}.triple .choice b{font-size:16px}.paper .big{font-size:16px}.paper .row{font-size:14px}.paper .sum{padding:20px 8px}.logo{font-size:18px}.logo i{font-size:17px}.row{gap:6px}.bar{gap:5px}h2{font-size:17px}.rail button{padding:9px 12px}body{font-size:14px}}
+@media print{header,footer,dialog,.noprint{display:none!important}body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main,.paper{margin:0;padding:0;border:0;box-shadow:none}.paper .sum{padding:12px}.paper .amount{font-size:38px}.paper .row{padding:1px 0}.paper .big{font-size:15px}.paper .item{padding:6px 0}}
+.current{border-top:4px solid #52718b}.current label{margin:6px 0}.duo{display:grid;grid-template-columns:1fr 1fr;background:#eff4f8;border-radius:15px 15px 0 0;text-align:center;margin-top:16px}.duo>div{padding:18px 4px;font-size:14px}.duo>div+div{background:#12334e;color:white;border-radius:0 15px 0 0}.duo strong{display:block;font-size:clamp(21px,3.5vw,41px);letter-spacing:-1px}.delta{background:#d9f5ec;color:#006652;text-align:center;font-weight:bold;font-size:clamp(18px,3vw,29px);padding:12px;border-radius:0 0 15px 15px}.up{background:#fff1e3;color:#9a4416}.compareline{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid #d7e1ea;padding:13px 0;gap:5px}.compareline small{width:100%}.initial{background:#f0f5f9;border-radius:14px;padding:17px;margin-top:16px;break-inside:avoid}.initial h2{margin:0 0 5px}.big{font-weight:bold;font-size:18px}.initial .row{padding:4px 0}.initial .mini{color:#54677c}.rail .chosen{background:#113b52;color:white;border-color:#113b52;box-shadow:none}.rail .chosen small{color:white}.current select{font-size:15px}.grid label{min-width:0}select{min-width:0;text-overflow:ellipsis}#costs{padding:12px}#costs summary{font-size:15px}@media(max-width:650px){.duo>div{font-size:12px}.current label{font-size:13px}.current select,select{padding:9px 6px;font-size:16px}.current .grid{margin-top:6px}.initial{padding:12px}.initial .big{font-size:15px}.paper .duo strong{font-size:22px}.current input{padding:9px}.comparison{min-width:0}.layout>div{min-width:0}.bar h2{font-size:16px}}@media print{.comparison,.compareline{break-inside:avoid}.duo strong{font-size:24px}.initial small{font-size:11px}.delta{font-size:18px}.paper .item{break-inside:avoid}}.break{margin:18px 0;break-inside:avoid}.cmp{display:grid;grid-template-columns:1.1fr repeat(3,1fr);font-size:14px}.cmp>*{text-align:right;border-bottom:1px solid #d8e2e9;padding:8px 0}.cmp>*:nth-child(4n+1){text-align:left}.cmp>*:nth-child(-n+4){color:#617789;background:#f3f7fa}@media(max-width:500px){.cmp{font-size:clamp(10px,3vw,14px)}}@media print{.paper .row{font-size:12px}.paper h2{font-size:15px;margin-top:8px}.break{margin:6px 0}.cmp>*{padding:2px}.cmp{font-size:11px}}
+:root{--red:#bc213a}
+.row.discount,.row.discount>b,.paper .item .row.discount,.paper .item .row.discount b,.cmp .discount,.choice b.minus,.minus{color:var(--red)}
+.term{display:block;font-size:11.5px;font-weight:450;color:#5f7082;line-height:1.35;margin:2px 0 1px}
+.row.discount{align-items:flex-start;font-weight:600}.row.discount>b{font-size:16px}
+.cmp .minus{font-weight:650}
+.paper .row.discount{padding-top:5px;padding-bottom:5px}
+.summary .key>b{font-size:22px}.summary .key{padding:2px 0}
+.compareline>b,.compareline>span{font-weight:700;font-size:18px}.compareline>small{font-size:12px}
+.duo strong,.paper .duo strong{font-size:clamp(30px,4vw,52px);letter-spacing:-1.5px;line-height:1.3;margin:5px 0}
+.delta{font-size:clamp(24px,3.2vw,36px);padding:9px}.delta.pending{font-size:14px}
+.paper .big>b,.initial .big>b{font-size:24px}.stage>b{font-size:20px}.stage span{font-size:13px;color:#52687b}
+@media screen{
+main{margin:14px auto}.layout{gap:16px}.box,.summary{padding:16px;border-radius:14px;margin-bottom:11px}.box h2,.layout h2,details summary,#costs summary{font-size:15px}
+header>div{padding:8px 20px}.logo{font-size:19px}.tabs button{padding:7px 16px}
+.price .amount{font-size:34px}.summary{top:89px}.layout{font-size:13px}
+.layout .grid{margin-top:7px;gap:7px}.layout label,.layout .current label{margin:3px 0;font-size:12px}
+.layout input,.layout select,.layout .current select{padding:6px 9px;margin-top:3px;font-size:14px;height:36px;border-radius:8px}
+.layout button{padding:8px 10px;font-size:13px;border-radius:9px}.layout button.ghost{font-size:12px;padding:4px 6px}.layout .wide{margin-top:9px}
+.layout .choice{padding:8px 11px}.choice span{margin:0}.layout .choice b{font-size:20px;margin-top:2px}.layout .choice b em{font-size:12px}
+.layout .rail{margin:6px 0 10px;gap:6px}.layout .rail button{padding:5px 12px;font-size:16px}
+.layout .section{margin-top:13px}.layout .rule{margin:8px 0}.layout .note{margin-top:8px;padding:8px 10px;font-size:12px}.layout small,.layout .sub{font-size:12px}
+.layout .row{padding:4px 0}.layout .row>b{font-size:16px}.layout .key>b{font-size:22px}.layout .big>b{font-size:22px}
+.layout .sum{padding:15px;margin-bottom:10px}.layout .sum .amount{font-size:46px}
+.layout .current .bar>b{font-size:20px}.layout .primary{font-size:15px;padding:11px}.layout .term{font-size:11.5px}
+.paper{padding:20px}.paper .item{padding:9px 0}.paper .item .row:not(.big){font-size:14px;padding-left:8px}.paper .item .row:not(.big)>b{font-size:16px}
+.paper .cmp{font-size:16px}.paper .cmp>*{padding:6px 0}.comparison{margin-bottom:5px}.compareline{padding:9px 0;gap:3px}
+}
+@media screen and (max-width:680px){
+header>div{padding:7px 12px;gap:5px}.tabs button{padding:5px 8px}.price .amount{font-size:28px}.logo{font-size:17px}.price small{font-size:10.5px}
+main{margin:9px auto}.box,.summary,.paper{padding:12px}.layout .grid{gap:6px;margin-top:6px}.layout .current label,.layout label{margin:2px 0}
+.layout select,.layout .current select,.layout input{font-size:16px;padding:4px;height:37px}
+.layout .choice{padding:7px}.layout .triple .choice{padding:7px 5px}.layout .triple .choice b{font-size:17px}.layout .choice small{font-size:11px}.layout .choice span{font-size:12px}.layout .choice b{font-size:18px}
+.layout .rail button{padding:4px 10px}.layout .note{font-size:11.5px}.layout .box{margin-bottom:9px}
+.duo strong,.paper .duo strong{font-size:clamp(23px,7.1vw,36px);letter-spacing:-1px}.duo>div{padding:12px 2px;font-size:12px}
+.delta{font-size:clamp(20px,6vw,28px)}.delta.pending{font-size:13px}.compareline>b,.compareline>span{font-size:15px}.compareline small{font-size:11px}
+.paper .big>b,.layout .big>b{font-size:20px}.paper .item .row:not(.big){font-size:13px;padding-left:0}.paper .item .row:not(.big)>b{font-size:15px}.paper .cmp{font-size:clamp(10px,3.05vw,14px)}
+.paper .stage>b{font-size:19px}.paper .stage span{font-size:12px}.paper .term{font-size:11px}
+}
+@media print{.duo strong,.paper .duo strong{font-size:32px}.delta{font-size:23px}.term{font-size:10px}.paper .item .row.discount{padding:1px 0}.row.discount>b{font-size:13px}.paper .big>b,.initial .big>b,.stage>b{font-size:16px}.compareline>b,.compareline>span{font-size:14px}.compareline{padding:5px 0}}
+
+.qnav{margin-bottom:16px}.actions,.quotes{display:flex;gap:7px}.qnav button{font-size:13px;padding:7px 12px;border-radius:10px}.quotes{margin-top:8px;overflow:auto;position:relative;padding-bottom:4px}.quotes button{flex:none;text-align:left;min-width:130px}.quotes small{display:block;font-size:15px;font-weight:bold}.quotes .active{background:#087669;border-color:#087669;color:white}.quotes .active small{color:white}.more{text-align:center;padding:12px 0;color:#53708a;font-size:13px}.qnav .bar>b{font-size:14px}.layout .rail:before{content:'利用者';align-self:center;color:#4d6578;flex:none}.layout .rail{align-items:center}.layout>div{min-width:0}.layout label select{width:100%}.layout .big{font-size:15px}
+@media screen and (max-width:740px){
+body{font-size:15px}header>div{padding:6px 12px;gap:4px}.tabs{order:3;width:100%;display:flex}.tabs button{flex:1;font-size:14px;padding:5px}.price .amount{font-size:25px}.price small{font-size:10px}.logo{font-size:16px}.logo i{font-size:14px}.qnav{margin:0 0 5px}.qnav .bar{flex-wrap:nowrap}.qnav button{padding:6px 9px;font-size:12px}.qnav .bar>b{font-size:13px;white-space:nowrap}.actions{gap:3px}.actions button{padding:7px 6px}.quotes{margin-top:5px}.quotes button{display:flex;align-items:center;gap:10px;min-width:0;max-width:80vw;overflow-wrap:anywhere}.quotes small{font-size:13px;white-space:nowrap}.layout .rail{margin:3px 0 8px}.layout .rail button{font-size:14px;display:flex;flex-direction:column;align-items:start}
+.layout .grid,.layout .triple,#pop .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.layout .box{padding:15px;margin:0 0 12px}.layout .box h2{font-size:17px}.layout label,.layout .current label{display:block;font-size:14px;margin:5px 0;color:#415971}.layout select,.layout .current select,.layout input{height:44px;padding:7px 10px;font-size:16px;color:#142e46;margin-top:4px;width:100%;min-width:0}.layout button,.layout .triple button.choice,.layout .choice{font-size:15px;min-height:43px;padding:9px 11px}.layout .choice,.layout .triple button.choice{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left}.layout .choice span,.layout .triple .choice span{font-size:14px;grid-column:1}.layout .choice b,.layout .triple .choice b{grid-column:2;grid-row:1/3;font-size:18px;margin:0}.layout .choice small{grid-column:1;font-size:12px}.layout .note,.layout .sub{font-size:13px}.layout .summary{display:none}.layout .box .wide{white-space:normal}.layout .big{font-size:15px}.paper{padding:12px;margin:0}.paper>.bar{margin-bottom:7px}.paper .bar .tag{display:none}.paper .bar h2{font-size:15px;overflow-wrap:anywhere}.paper .bar button{padding:6px 8px;font-size:12px}.paper .bar .ghost{display:none}
+.comparison{overflow:hidden;border-radius:16px;margin-top:8px}.duo{display:flex;flex-direction:column;gap:0;margin:0}.duo>div,.duo>div+div{border-radius:0;font-size:15px;padding:clamp(9px,2.1svh,24px) 5px;font-weight:bold}.duo strong,.paper .duo strong{font-size:clamp(35px,min(11.8vw,6.6svh),58px);margin:3px 0 0;line-height:1.16}.duo>div+div strong,.paper .duo>div+div strong{font-size:clamp(38px,min(12.8vw,7.5svh),64px)}.delta{font-size:clamp(21px,6.6vw,32px);padding:clamp(12px,2.4svh,24px) 3px}.delta.pending{font-size:14px}.compareline{display:flex;flex-direction:column;background:#f4f7fb;padding:13px;margin:8px 0;border-radius:10px;border:0}.compareline b{font-size:16px}.compareline span{font-size:20px}.compareline small{font-size:13px}.paper .item .row:not(.big){font-size:14px}.paper .item .row:not(.big)>b{font-size:16px}.paper .row.big,.layout .big{flex-wrap:wrap}.paper .item .row.big>b{font-size:23px}.initial{padding:11px}.paper .initial .row{flex-wrap:wrap}.layout>div,.paper,main{min-width:0}.paper .cmp{font-size:clamp(10px,3.2vw,14px)}
+}
+@media screen and (max-height:700px) and (max-width:740px){.duo>div,.duo>div+div{padding:7px 3px;font-size:13px}.delta{padding:9px 2px}.qnav .bar>b{display:none}.actions{width:100%;justify-content:space-between}.paper{padding:8px}.paper .bar{margin-bottom:2px}.duo strong,.paper .duo strong{font-size:33px}.paper .duo>div+div strong{font-size:37px}}
+@media screen and (max-width:740px){.layout .box .grid:not(.triple) .choice:has(small){grid-template-columns:minmax(0,1fr) auto}.layout .box .grid:not(.triple) .choice:has(small) small{grid-row:2}.layout .rail button{white-space:nowrap}.paper .bar h2{max-width:50vw}.paper .stage{flex-wrap:wrap}.layout .row>span{overflow-wrap:anywhere}.layout .current label{width:100%}.layout .current .grid{display:flex;flex-direction:column}.paper .initial small{display:block}.quotes button{min-height:36px}body{padding-bottom:env(safe-area-inset-bottom)}} </style>
+<header id="head"></header><main id="app"><div class="box"><h2>SmartSales 料金シミュレーター</h2><p>この画面のままの場合は、ファイルを保存し、JavaScriptに対応したブラウザまたはHTMLビューアで開いてください。</p></div></main><dialog id="pop"></dialog>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),pop=$('pop'),yen=n=>Math.abs(n).toLocaleString('ja-JP')+'円',fmt=n=>(n<0?'−':'')+yen(n),money=n=>n.toLocaleString('ja-JP')+'<em> 円</em>',esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const plans=[
+['テイガク無制限','無制限',8008],['ペイトク2','無制限・ポイント特典',10538],['ミニフィット2','2GB以下',5258],['ミニフィット2','2GB超～5GB',6358],['スマホデビュープラン2','3GB以下',1958],['スマホデビュープラン2','3GB超～30GB',4246],
+['シンプル3 S','5GB',3278],['シンプル3 M','30GB',4378],['シンプル3 L','35GB・10分通話込み',5478]];
+const nets=[['契約なし',0,0],['契約済み・割引のみ',0,0],['光＋ マンション 1G（N）',4510,550],['光＋ 戸建て 1G（N）',6050,550],['光＋ 1G／2.5G（S）',6050,550],['光＋ 10G（N／S）',6380,550],['SoftBank Air',5698,0]];
+let lines=[],idx=0,net=0,ncard=0,set=true,mesh=false,fee=4950,installation=0,promos=[],view=false;
+const brand=y=>carriers[y]||'未選択',line=y=>({...profile(),y,p:-1,c:0,t:0,d:false,senior:false}),btn=(t,js,cls='')=>'<button class="'+cls+'" onclick="'+js+'">'+t+'</button>',choice=(t,s,v,js,on)=>btn('<span>'+t+'</span>'+(s?'<small>'+s+'</small>':'')+(v!==null?'<b class="'+(String(v).startsWith('−')?'minus':'')+'">'+v+'</b>':''),js,'choice'+(on?' chosen':'')),row=(t,v,cls='')=>'<div class="row '+(v<0?'discount ':'')+cls+'"><span>'+t+'</span><b>'+fmt(v)+'</b></div>',div='<div class="rule"></div>',grid=(a,three=false)=>'<div class="grid '+(three?'triple':'')+'">'+a.join('')+'</div>',tip=(s,w=false)=>'<div class="note '+(w?'notice':'')+'">'+s+'</div>';
+const people=['父','母','子供①','子供②','子供③','子供④','子供⑤','子供⑥','祖父','祖母','本人','その他'];
+const curr=['未設定','新規（元回線なし）','ドコモ','au','SoftBank','Y!mobile','その他・明細入力'];
+const priceList=[[],[],[['ドコモ MAX 3GB超',8448],['ドコモ MAX ～1GB',5698],['ドコモ MAX ～3GB',6798],['ドコモ mini2 ～6GB',3278],['ドコモ mini2 ～12GB',4598],['ドコモ ポイ活 MAX',11748],['ドコモ ポイ活 20 ～20GB',7898],['ドコモ ポイ活 20 20GB超',9570],['ahamo ～40GB',3135],['ahamo ～60GB',4125],['ahamo ～120GB',5115]],[['auバリューリンクプラン',8008],['使い放題MAX＋',7788],['スマホミニプラン＋ ～1GB',4928],['スマホミニプラン＋ ～3GB',6578],['スマホミニプラン＋ ～5GB',8228]],plans.slice(0,6).map(a=>[a[0]+' '+a[1],a[2]]),plans.slice(6).map(a=>[a[0],a[2]]),[['請求明細',0]]];
+let next=0,oldNet=0,external=0,day=today(),unit=0;
+function today(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date())}
+const carriers=['SoftBank','Y!mobile','ドコモ','au','UQ mobile','楽天モバイル'];
+let quotes=[{name:'見積もり 1'}],qi=0,sequence=1;
+function capture(){return JSON.parse(JSON.stringify({lines,idx,net,ncard,set,mesh,fee,installation,promos,oldNet,external,day,next,view,unit}))}
+function remember(){quotes[qi].data=capture()}
+function swap(i){qi=i;let v=quotes[i].data;({lines,idx,net,ncard,set,mesh,fee,installation,promos,oldNet,external,day,next,view,unit}=JSON.parse(JSON.stringify(v)));render(true)}
+function newQuote(copy){remember();let data=capture();data.view=false;quotes.push({name:'見積もり '+(++sequence),data});qi=quotes.length-1;if(copy)swap(qi);else reset()}
+function removeQ(){if(quotes.length===1)return;modal('<h2>'+esc(quotes[qi].name)+' を削除しますか？</h2>'+grid([btn('戻る','pop.close()'),btn('削除','pop.close();quotes.splice(qi,1);swap(Math.max(0,qi-1))','primary')]))}
+function renameQ(){modal('<form id="rename"><h2>見積もり名</h2><input maxlength="20" required id="qname" value="'+esc(quotes[qi].name)+'">'+grid([btn('キャンセル','event.preventDefault();pop.close()'),'<button class="primary">保存</button>'])+'</form>');$('rename').onsubmit=e=>{e.preventDefault();quotes[qi].name=$('qname').value.trim()||quotes[qi].name;pop.close();render()};$('qname').select()}
+function quoteTabs(x){remember();quotes[qi].price=x.count===lines.length?yen(x.total):'作成中';return '<div class="qnav noprint"><div class="bar"><b>見積もり一覧</b><div class="actions">'+btn('＋ 新規','newQuote(false)')+btn('複製','newQuote(true)')+btn('名前変更','renameQ()')+(quotes.length>1?btn('削除','removeQ()'):'')+'</div></div><div class="quotes">'+quotes.map((q,i)=>btn(esc(q.name)+'<small>'+q.price+'</small>','remember();swap('+i+')',i===qi?'active':'')).join('')+'</div></div>'}
+const extraPlans=[
+[2,'ドコモ MAX','1GBまで',5698],[2,'ドコモ MAX','1GB超〜3GB',6798],[2,'ドコモ MAX','3GB超・無制限',8448],
+[2,'ドコモ mini2','6GBまで',3278],[2,'ドコモ mini2','6GB超〜12GB',4598],
+[2,'ahamo','40GBまで・5分込み',3135],[2,'ahamo','40GB超〜60GB・5分込み',4125],[2,'ahamo','60GB超〜120GB・5分込み',5115],
+[3,'auバリューリンクプラン','1GB超・無制限',8008],[3,'使い放題MAX＋','1GB超・無制限',7788],
+[3,'スマホミニプラン＋','1GBまで',4928],[3,'スマホミニプラン＋','1GB超〜3GB',6578],[3,'スマホミニプラン＋','3GB超〜5GB',8228],
+[4,'トクトクプラン2','5GBまで',4048],[4,'トクトクプラン2','5GB超〜30GB',4048],[4,'コミコミプランバリュー','35GB・10分込み',3828],
+[5,'Rakuten最強プラン','3GBまで',1078],[5,'Rakuten最強プラン','3GB超〜20GB',2178],[5,'Rakuten最強プラン','20GB超・無制限',3278]];
+plans.push(...extraPlans.map(p=>p.slice(1)));
+curr.push('UQ mobile','楽天モバイル');priceList.push([['トクトクプラン2 5GBまで（少量割引後）',2948],['トクトクプラン2 5GB超〜30GB',4048],['コミコミプランバリュー 35GB',3828]],extraPlans.slice(-3).map(a=>[a[2],a[3]]));
+const ahamo=p=>p>=14&&p<=16;
+function otherRows(l){
+let {p,y,c,t}=l,rs=[],n=lines.filter(a=>a.y===y&&a.p>=0).length,ah=ahamo(p),mini=p===12||p===13;
+const off=(label,v)=>{if(v)rs.push([label,-v])};
+if(y===2&&!ah){
+off('みんなドコモ割',n>=3&&!mini?1210:n>=2?550:0);off('ドコモ光／home 5G セット割',l.bundle?1210:0);off('dカードお支払割',[0,220,550][c]);off('ドコモでんきセット割',l.elec?110:0)
+}else if(y===3){
+off('家族割プラス',n>=3?1210:n===2?660:0);off('auスマートバリュー',l.bundle?1100:0);off('au PAY カードお支払い割',c?220:0)
+}else if(y===4&&p!==24){
+off('5GB以下の割引',p===22?1100:0);off(l.bundle?'自宅セット割':'家族セット割',l.bundle?1100:n>=2?550:0);off('au PAY カードお支払い割',c?220:0)
+}else if(y===5&&n>=2)off('最強家族割',110);
+if(t===1)rs.push([y===5?'15分通話かけ放題':y===4?'10分通話定額':'5分通話定額',y===5?1100:880]);
+if(t===2)rs.push(['国内通話かけ放題',ah||p===24?1100:1980]);
+if(t===2&&l.senior&&l.age===3)off('60歳以上の通話割引',y===2?990:1100);
+return rs}
+function extraUI(l){
+let {p,y,t,c}=l,ah=ahamo(p),ten=p===24,rak=y===5,base=y===2?'ドコモ光／home 5G':y===3?'auスマートバリュー':'自宅セット割',h='';
+if(!ah&&!ten&&!rak){
+h+='<h2 class="section">セット割・支払い</h2>'+flag(l,'bundle',base+'　−'+yen(y===2?1210:1100));
+if(y===2)h+=flag(l,'elec','ドコモでんき　−110円');
+h+=form('カード割',select(y===2?['なし','dカード −220円','dカード GOLD等 −550円']:['なし','au PAY カード −220円'],c,"pick('c',this.selectedIndex)"))}
+let opts=rak?['Rakuten Link 利用・対象通話無料','15分かけ放題 ＋1,100円']:ah||ten?[ah?'5分通話込み':'10分通話込み','かけ放題 ＋1,100円']:['従量制 22円／30秒',(y===4?'10分':'5分')+'定額 ＋880円','かけ放題 ＋1,980円'];
+h+=form('国内通話',select(opts,ah||ten?t/2:t,"pick('t',this.selectedIndex*"+(ah||ten?2:1)+")"));
+if(l.age===3&&t===2&&([12,13,22,23].includes(p)))h+=flag(l,'senior','60歳以上の対象通話割引　−'+yen(y===2?990:1100));
+if(rak)h+=form('初月の予想データ量（日割りなし）',select(['通常月と同じ','3GBまで','3GB超〜20GB','20GB超'],l.firstGB||0,"pick('firstGB',this.selectedIndex)"))+flag(l,'rakFee','累計5回線目以降の手数料を計上　3,850円');
+return h+tip('同じブランドの家族は対象グループに加入済みとして自動計算。'+(y===4?'自宅セット割を優先し、家族セット割とは重複しません。':'')+(ah?'ahamo自体には家族割なし。オンライン手続き想定。':'')+(rak?'最強家族割は2回線以上のグループ参加を想定。標準電話アプリの通話料は別途。':'')+'各特典の条件は契約前に確認してください。')}
+function mobileFee(l){if(!fee||ahamo(l.p))return 0;if(l.y===5)return l.rakFee?3850:0;if(l.y===2&&fee===3850)return 0;return fee}
+function toPlan(j){let l=lines[idx];if(l.y>=2&&l.p!==j)Object.assign(l,{t:0,senior:false,c:0,bundle:false,elec:false});pick('p',j)}
+
+function profile(){return {id:++next,user:people.find(p=>!lines.some(l=>l.user===p))||'その他',owner:'父',holder:'父',age:0,old:0,op:0,bill:null,fam:0,fix:0,card:0,call:0,parent:0,kid:false,boost:false,feature:false}}
+function change(key,val){let l=lines[idx];l[key]=val;
+if(key==='old'||key==='op'){Object.assign(l,{fam:0,fix:0,card:0,call:0,bill:null});if(key==='old')l.op=0;l.feature=false;l.parent=0}
+if(key==='age'||key==='user'){l.kid=l.boost=l.senior=false;l.parent=0}
+if(key==='feature')l.parent=0;
+render()}
+function fresh(y){let orig=lines[idx];Object.assign(orig,{bundle:false,elec:false,firstGB:0,rakFee:false,y,p:-1,c:0,t:0,d:false,senior:false,kid:false,boost:false,parent:0});render()}
+function copyLine(){let l=lines[idx];lines.push({...line(l.y),p:l.p,c:l.c,t:l.t,d:l.d,bundle:l.bundle,elec:l.elec,old:0,op:0});focusLine(lines.length-1)}
+function oldPrice(l){return l.old<2?0:l.bill!==null?l.bill:Math.max(0,priceList[l.old][l.op][1]-l.fam-l.fix-l.card+l.call)}
+function oldName(l){return l.old>=2&&l.old!==6?((l.old===2&&l.op<8||l.old===3&&l.op===0)?'':curr[l.old]+' ・ ')+priceList[l.old][l.op][0]:curr[l.old]}
+function known(l){return !!l.old&&(l.old!==6||l.bill!==null)}
+function form(t,s){return '<label>'+t+s+'</label>'}
+function field(t,k,labels,v){return form(t,select(labels,v,"change('"+k+"',this.selectedIndex)"))}
+function person(t,k,l){return form(t,select(people,people.indexOf(l[k]),"change('"+k+"',this.value)"))}
+function adjust(t,k,values,l){return form(t,select(values.map(a=>a?(k==='call'?'＋':'−')+yen(a):'なし'),values.indexOf(l[k]),"change('"+k+"',["+values+"][this.selectedIndex])"))}
+function numeric(t,val,action,placeholder='0'){return form(t,'<input type="number" min="0" max="9999999" inputmode="numeric" value="'+(val??'')+'" placeholder="'+placeholder+'" onchange="if(!this.validity.valid){this.reportValidity();return}'+action+'">')}
+function before(l){
+let h='<div class="box current"><div class="bar"><h2>01　現在の契約</h2><b>'+(known(l)?yen(oldPrice(l))+'／月':'未設定')+'</b></div>';
+h+=grid([person('利用者','user',l),field('利用者の年齢','age',['未確認','5〜18歳','19〜59歳','60歳以上','4歳以下'],l.age)]);
+h+=grid([field('元キャリア','old',curr,l.old),l.old===1?'<small>新規のため旧回線は0円</small>':person('元の契約名義人','owner',l)]);
+if(l.old>=2){
+if(l.old!==6)h+=field('利用中の料金プラン','op',priceList[l.old].map(a=>a[0]+'　'+yen(a[1])),l.op);
+if(l.old!==6&&l.bill===null){let au=l.old===3,doc=l.old===2,ah=doc&&l.op>=8,mini=doc&&[3,4].includes(l.op);
+if(l.old>=7)h+=grid([adjust("家族割","fam",l.old===8?[0,110]:[0,550],l),adjust("通話定額","call",l.old===8?[0,1100]:[0,880,1100,1980],l),...(l.old===7&&l.op<2?[adjust("自宅セット","fix",[0,1100],l),adjust("カード割","card",[0,220],l)]:[])]);else if(!ah)h+=grid([adjust('家族割', 'fam',au?[0,660,1210]:doc?(mini?[0,550]:[0,550,1210]):l.old===5?[0,1100]:[0,220,550,660,1210],l),adjust('自宅セット','fix',[0,doc?1210:l.old===5?1650:1100],l),adjust('カード割','card',au?[0,220]:doc?[0,220,550]:l.old===5?[0,330,770]:[0,330,550],l),adjust('通話料・定額','call',[0,880,990,1100,1980],l)]);
+h+='<small>現在の割引は明細にあるものを選択。割引を省くと節約額が大きく見えます。</small>'}
+h+=numeric('実際の携帯月額（税込・端末代除く）',l.bill,"change('bill',this.value===''?null:+this.value)",l.old===6?'実額を入力':'空欄ならプランから計算')+'<small>実額の入力時は上の計算を置き換えます。旧プランや個別特典にも使えます。</small>'}
+if(l.old===0)h+=tip('新しい番号を作るときは「新規」を選択。現在の契約が未設定でも料金だけ確認できます。');
+return h+'</div>'}
+function flag(l,k,t){return btn((l[k]?'✓ ':'＋ ')+t.replace(/−[0-9,]+円/g,m=>'<span class="minus">'+m+'</span>')+(!['kid','boost'].includes(k)?'':'<small class="term">初月は日割り・13カ月目まで</small>'),"change('"+k+"',"+!l[k]+")",'wide '+(l[k]?'chosen':''))}
+function partners(l){return lines.filter(a=>a!==l&&a.user!==l.user&&[0,1].includes(a.p)&&!lines.some(b=>b!==l&&b.parent===a.id))}
+function qualifies(l){return (l.p===4||l.p===5)&&((l.age===1&&(l.old===1||l.feature&&l.old>=2))||(l.age===3&&l.old>=2&&l.feature))}
+function sponsor(l){return l.age===1&&qualifies(l)&&l.parent!==0&&(l.parent>0?partners(l).some(a=>a.id===l.parent):external>=-l.parent&&!lines.some(a=>a!==l&&a.parent===l.parent))}
+function young(l){return l.y===1&&l.age===1&&l.p>=6}
+function validKid(l){return l.y&&l.p>=7&&l.kid&&lines.some(a=>young(a)&&a.p>=7&&a.kid)}
+function validBoost(l){return l.y&&l.c===1&&l.boost&&lines.some(a=>young(a)&&a.c===1&&a.boost)}
+function campaign(l){
+let h='';
+if(l.y){
+h+='<h2 class="section">ワイモバ親子割</h2><small>使用者5〜18歳の対象回線から設定。家族は同じ家族グループで対象契約・過去の適用歴を確認後、回線ごとに選択してください。</small>';
+if(l.p>=7)h+=flag(l,'kid',young(l)?'子ども本人の申込・履歴確認　−1,100円':'対象家族として適用　−1,100円');
+else h+=tip('Sは親子割の対象外です。一般カード増額は別途選択できます。');
+if(l.c===1)h+=flag(l,'boost',young(l)?'子ども本人のカード増額申込　−220円':'家族のカード増額申込　−220円');
+if(l.kid&&!validKid(l)||l.boost&&!validBoost(l))h+=tip('必要な子ども回線が未設定の特典は未反映です。子どもの年齢・プラン・各申込を確認してください。',true);
+if(validKid(l)||validBoost(l))h+=tip('初月は日割り想定、13カ月目まで適用。14カ月目から通常料金。')
+}else{
+h+=form('見積もり外の既存SB家族回線（世帯共通）',select(['なし','1回線','2回線','3回線以上（指定枠3）'],external,'external=this.selectedIndex;render()'))+'<small>家族割の人数だけに加算。既存回線の料金は両案から除きます。</small>';
+if([4,5].includes(l.p)){
+if(l.old>=2)h+=flag(l,'feature','対象のケータイからスマホへ変更');
+if(!qualifies(l))h+=tip('デビューの加入条件が未確認です。5〜18歳の新規、または対象ケータイからの変更（5〜18歳・60歳以上）を確認してください。',true);
+if(l.age===1&&qualifies(l)){
+let opts=[[0,'指定なし'],...partners(l).map(a=>[a.id,a.user+' ・ '+plans[a.p][0]]),...Array.from({length:external},(_,j)=>[-1-j,'既存の対象家族回線 '+(j+1)]).filter(([id])=>!lines.some(a=>a!==l&&a.parent===id))];
+h+='<h2 class="section">デビューセット割</h2>'+form('対象の家族回線を指定（履歴・申込確認済み）',select(opts.map(a=>a[1]),Math.max(0,opts.findIndex(a=>a[0]===l.parent)),"change('parent',["+opts.map(a=>a[0])+"][this.selectedIndex])"));
+h+=tip(sponsor(l)?'<b class="minus">デビューセット割　−'+yen(l.p===4?858:3146)+'</b><small class="term">指定翌月から6カ月間・8カ月目から通常料金</small>':'異なる利用者のペイトク2・テイガク無制限等が必要です。既存の対象回線は上で人数を選択。1家族回線につき同時に子ども1人まで。')}
+}}
+return h}
+function breakdown(x){
+let partial=lines.some(l=>!known(l)||l.bill!==null);if(partial)return tip('明細入力または未設定の回線はプラン別の割引内訳を省き、回線ごとの月額で比較します。');
+const sum=f=>lines.reduce((a,l)=>a+f(l),0),arr=[['携帯基本料',sum(l=>l.old===1?0:priceList[l.old][l.op][1]),x.base],['通話・追加料金',sum(l=>l.call),x.extras],['携帯の割引',-sum(l=>l.fam+l.card+l.fix),-x.discount],['固定回線',oldNet,x.fixed],['特別値引き',0,-x.cut]];
+return '<details class="break" open><summary>項目別の比較</summary><div class="cmp"><b>項目</b><b>現在</b><b>変更後</b><b>増減</b>'+arr.filter(a=>a[1]||a[2]).map(([title,a,b])=>'<span class="'+(a<0||b<0?'minus':'')+'">'+title+'</span><span class="'+(a<0?'minus':'')+'">'+fmt(a)+'</span><span class="'+(b<0?'minus':'')+'">'+fmt(b)+'</span><b class="'+(b<a?'discount':'')+'">'+(b>a?'＋':'')+fmt(b-a)+'</b>').join('')+'</div></details>'}
+function comparison(x){
+const complete=lines.every(known)&&x.count===lines.length,diff=(a,b)=>a===b?'同額':yen(a-b)+(a>b?' 節約':' 増額'),d=x.old-x.total;
+return '<div class="comparison"><div class="duo"><div>現在の月額<strong>'+(complete?yen(x.old):'未設定')+'</strong></div><div>変更後の月額（翌月）<strong>'+yen(x.total)+'</strong></div></div><div class="delta '+(!complete?'pending':d<0?'up':'')+'">'+(complete?'月々 '+diff(x.old,x.total):'元の契約を設定すると差額が出ます')+'</div></div><div class="more noprint">↓　料金の内訳</div>'+
+x.items.map(a=>{let l=lines[a.i],v=oldPrice(l);return '<div class="compareline"><b>'+l.user+'　'+(known(l)?diff(v,a.total):'比較前')+'</b><span>'+(known(l)?yen(v):'未設定')+' → '+yen(a.total)+'</span><small>'+oldName(l)+' → '+brand(l.y)+' '+plans[l.p][0]+'</small></div>'}).join('')+
+(net>1||oldNet?'<div class="compareline"><b>自宅ネット　'+diff(oldNet,x.fixed)+'</b><span>'+yen(oldNet)+' → '+yen(x.fixed)+'</span></div>':'')+
+(x.cut?row('世帯の特別値引き',-x.cut):'')+
+x.stages.map(([m,v])=>row(m+'カ月目以降'+(complete?' ・ '+diff(x.old,v):''),v,'stage')).join('')+
+(lines.some(l=>[4,5].includes(l.p)&&!qualifies(l))?tip('スマホデビューの加入条件が未確認のため、参考金額です。',true):'')}
+function initial(x){
+return '<div class="initial"><h2>乗り換え月の支払目安</h2><small>'+day+' 開通　／　当日を含む '+x.days+'日間 ÷ '+x.length+'日</small>'+
+(lines.every(known)?row('旧携帯料金（満額）',x.old-oldNet):row('旧携帯（設定済みのみ）',x.old-oldNet)+tip('旧料金が未設定の回線があります。合計は設定済みの費用のみです。',true))+
+(oldNet?row('旧ネット（満額）',oldNet):'')+row('新携帯料金（初月）',x.first)+x.items.map(a=>row('　'+lines[a.i].user+'　'+(a.rak?'楽天・利用量別':yen(a.start)+' × '+x.days+'/'+x.length),a.prorated,'mini')).join('')+
+(x.fixed?row('新ネット（1カ月分を仮計上）',x.fixed):'')+row('選択した初期費用',x.once)+div+row('乗り換え月 合計',x.old+x.first+x.once+x.fixed,'big')+
+'<small>携帯は月末締め・全回線同日開通。旧契約は満額、楽天の基本料は利用量別（家族割は満額想定）。その他の新規・MNP先は初月対象額を回線ごとに日割りし、円単位で四捨五入。SB・Y!光セットは翌月から、家族割は申込済みの場合に初月から計算。手動の特別値引きは翌月開始、一回限りの特典は別表示。初月無料や満額のオプション、解約料、開通時期、税の端数等で実請求は変動します。</small></div>'}
+
+function brands(mode){return '<div class="grid">'+carriers.map((name,y)=>btn(name,mode+'('+y+')',y?'red':'')).join('')+'</div>'}
+function start(y){lines=[line(y)];render(true)}
+function reset(){lines=[];external=oldNet=unit=0;day=today();idx=net=ncard=installation=0;fee=4950;promos=[];view=mesh=false;set=true;pop.close();start(-1)}
+function modal(html){pop.innerHTML=html;if(!pop.open)pop.showModal()}
+function askReset(){modal('<h2>見積もりをリセットしますか？</h2><p>この見積もりの回線と値引きだけを消して最初に戻ります。</p>'+grid([btn('戻る','pop.close()'),btn('リセット','reset()','primary')]))}
+function add(y){pop.close();let l=line(y);lines.push(l);focusLine(lines.length-1)}
+function chooseBrand(){modal('<div class="bar"><h2>追加する家族のブランド</h2>'+btn('閉じる','pop.close()','ghost')+'</div>'+brands('add'))}
+function focusLine(i){idx=i;render(true);document.querySelector('.rail .chosen')?.scrollIntoView({block:'nearest',inline:'center'})}
+function del(){lines.splice(idx,1);focusLine(Math.max(0,idx-1))}
+function changeBrand(){lines[idx]=line(1-lines[idx].y);render()}
+function tab(v){view=v;render(true)}
+function pick(k,v){let l=lines[idx];if(k==="p"&&v<7)l.kid=false;if(k==="p"&&![4,5].includes(v))l.parent=0;if(k==="c"&&v!==1)l.boost=false;if(k==='p'&&l.p!==v){if(v<0){l.c=l.t=0;l.d=l.senior=l.kid=l.boost=false}if(v===8&&l.t===1)l.t=0;if(!l.y&&v<4)l.d=false}l[k]=v;if(l.t!==2)l.senior=false;render()}
+function network(i){net=i;unit=0;if(i===1)oldNet=0;ncard=installation=0;mesh=false;set=i!==5;render()}
+const names=(l,i)=>brand(l.y)+' '+(lines.slice(0,i).some(x=>x.y===l.y&&x.p>=0)?'副回線 '+lines.slice(0,i).filter(x=>x.y===l.y&&x.p>=0).length:'主回線');
+function compute(){
+let active=lines.filter(l=>l.p>=0),sb=external+active.filter(l=>!l.y).length,home=net>0&&set,items=[],base=0,discount=0,extras=0;
+lines.forEach((l,i)=>{if(l.p<0)return;let {y,p,c,t,d,senior}=l,pl=plans[p],sub=lines.slice(0,i).some(x=>x.p>=0&&x.y===y),rows=[['基本料',pl[2]]];base+=pl[2];
+let start,debut=0,yk=0,yb=0;
+if(y>=2){rows.push(...otherRows(l));start=rows.reduce((v,r)=>v+r[1],0)}
+else{
+let family=y?(sub&&!home?1100:0):(sb>=3?(p<2?1210:550):sb===2?(p<2?660:220):0);
+if(family)rows.push([y?'家族割引サービス':'新みんな家族割（'+sb+'回線）',-family]);
+if(home&&(y||p<4))rows.push([y?'おうち割 光セット（A）':'おうち割 光セット',y?-1650:-1100]);
+if(c)rows.push([c===1?'PayPayカード割':'PayPayカード割（ゴールド）',c===1?-330:y?-770:-550]);
+if(t)rows.push([t===1?(y?'10分':'5分')+'通話定額':'国内通話かけ放題',t===1?880:p===8?1100:1980]);
+if(y&&senior&&t===2)rows.push(['60歳以上 通話割引',-1100]);
+if(d)rows.push([y?'データ増量 ＋'+(p===6?2:5)+'GB':'テザリング',550]);
+debut=sponsor(l)?(p===4?858:3146):0;yk=validKid(l)?1100:0;yb=validBoost(l)?220:0;
+if(debut)rows.push(['デビューセット割<small class="term">指定翌月から6カ月間（2〜7カ月目）</small>',-debut]);
+if(yk)rows.push(['ワイモバ親子割<small class="term">初月は日割り・13カ月目まで</small>',-yk]);
+if(yb)rows.push(['カード割増額<small class="term">初月は日割り・13カ月目まで</small>',-yb]);
+start=rows.reduce((s,r)=>s+r[1],0)+debut+(home?(y?1650-(sub?1100:0):p<4?1100:0):0);
+}
+rows.slice(1).forEach(r=>r[1]<0?discount-=r[1]:extras+=r[1]);
+items.push({start,debut,ym:yk+yb,title:l.user+" ／ "+names(l,i),desc:pl[0]+'　'+pl[1],rows,total:rows.reduce((a,b)=>a+b[1],0),i})});
+let mobile=base+extras-discount,n=nets[net],nr=[];
+if(net>1){nr.push(['基本料',n[1]]);if(n[2])nr.push([net===5?'必須ホームゲートウェイ':'指定オプション例',n[2]]);if(net===5&&set)nr.push(['指定オプション例',550]);if(net===6){nr.push(['Airターミナル6（48回払い）',1980],['月月割',-1980]);if(mesh)nr.push(['メッシュWi-Fi',880])}if(ncard)nr.push(['PayPayカード割（B）',ncard===1?-330:-550])}
+if(unit)nr.push(["自宅のネット",unit]);let fixed=nr.reduce((s,r)=>s+r[1],0),normal=mobile+fixed,fees=active.reduce((s,l)=>s+mobileFee(l),0),once=fees+(net>1&&installation?4950+[0,0,5280,47520][installation]:0);
+let cut=m=>promos.filter(p=>p.months>=m||p.months===0).reduce((s,p)=>s+p.amount,0),spot=promos.filter(p=>p.months===-1).reduce((s,p)=>s+p.amount,0);let old=lines.reduce((a,l)=>a+oldPrice(l),oldNet),[yr,mo,dt]=day.split('-').map(Number),length=new Date(yr,mo,0).getDate(),days=length-dt+1,first=0;
+items.forEach(a=>{let l=lines[a.i];a.rak=l.y===5;a.prorated=a.rak?(l.firstGB?plans[24+l.firstGB][2]:plans[l.p][2])+Math.min(0,a.start-plans[l.p][2]-(l.t?1100:0))+Math.round((l.t?1100:0)*days/length):Math.round(a.start*days/length);first+=a.prorated});
+let stages=[...new Set([...promos.filter(p=>p.months>0).map(p=>p.months+2),...items.flatMap(a=>a.debut?[8]:a.ym?[14]:[])])].sort((a,b)=>a-b).map(m=>[m,Math.max(0,normal+items.reduce((s,a)=>s+(m>=8?a.debut:0)+(m>=14?a.ym:0),0)-cut(m-1))]);
+return {fees,old,days,length,first,items,mobile,base,discount,extras,nr,fixed,normal,once,spot,cut:cut(1),stages,total:Math.max(0,normal-cut(1)),count:active.length}}
+
+function cards(c,y,f=false){return grid(['指定なし','一般','ゴールド'].map((a,j)=>choice(a,'',j?'−'+yen(j===1?330:y?770:550):'0円',f?'ncard='+j+';render()':"pick('c',"+j+")",c===j)),true)}
+function editor(l,x){
+let {y,p,c,t,d,senior}=l,own=x.items.find(a=>a.i===idx);
+let rail='<div class="rail">'+lines.map((a,i)=>btn('<small>'+a.user+' ・ '+(['SB','Y!','ドコモ','au','UQ','楽天'][a.y]||'未選択')+'</small>'+(a.p<0?'未選択':yen(x.items.find(r=>r.i===i).total)),'focusLine('+i+')',idx===i?'chosen':'')).join('')+'</div>';
+rail+=before(l);
+let linebox='<div class="box"><div class="bar"><h2>02　変更後の契約</h2>'+(lines.length>1?btn('この回線を削除','del()','ghost'):'')+'</div>'+person('変更後の契約名義人','holder',l)+form('乗り換え先',select(['ブランドを選択',...carriers],y+1,'fresh(this.selectedIndex-1)'));
+if(y<0)return rail+linebox+tip('乗り換え先を選んでください。')+'</div>';
+let avail=plans.map((a,j)=>j).filter(j=>j<9?(j>=6?1:0)===y:extraPlans[j-9][0]===y);
+linebox+=form('料金プラン・利用量',select(['プランを選択',...avail.map(j=>plans[j][0]+'　'+plans[j][1]+'　'+yen(plans[j][2]))],avail.indexOf(p)+1,"toPlan([-1,"+avail+"][this.selectedIndex])"));
+if(p>=0)linebox+=row(plans[p][0]+'<small class="term">'+plans[p][1]+'</small>',plans[p][2],'big');
+if(p<0)return rail+linebox+tip('プランを選ぶと、基本料が右上に表示されます。家族の追加はプラン選択後にできます。')+'</div>';
+if(y>=2)linebox+=extraUI(l);else{
+linebox+=p>=4&&p<=5?tip('デビューは新規5〜18歳、対象ケータイからの変更等は5〜18歳または60歳以上。利用量が3GBを超える月は上段階を選択。',true):p===1?tip('PayPayポイントは決済額や連携状況で変わるため、月額から差し引きません。'):'';
+linebox+='<div class="section bar"><h2>PayPayカード割</h2><small>この回線の支払い方法</small></div>'+cards(c,y)+(c===2?tip('ゴールドの年会費11,000円は月額に含みません。'):'');
+linebox+=campaign(l);linebox+='<h2 class="section">国内通話</h2>'+grid([choice(p===8?'10分込み':'従量制',p===8?'1回ごと':'22円／30秒','＋0円',"pick('t',0)",t===0),...(p===8?[]:[choice(y?'10分定額':'5分定額','1回ごと','＋880円',"pick('t',1)",t===1)]),choice('かけ放題','対象国内通話','＋'+yen(p===8?1100:1980),"pick('t',2)",t===2)],p!==8);
+if(y&&t===2&&l.age===3)linebox+=btn((senior?'✓ ':'＋ ')+'60歳以上 通話割引　−1,100円（申込時）',"pick('senior',"+!senior+")",'wide '+(senior?'chosen':''));
+if(y||p>=4)linebox+=btn((d?'✓ ':'＋ ')+(y?'データ増量　'+[7,35,40][p-6]+'GBに変更':'テザリング')+'　＋550円',"pick('d',"+!d+")",'wide '+(d?'chosen':''));
+}
+linebox+=div+row(names(l,idx)+' の月額',own.total)+own.rows.filter(r=>r[1]<0).map(r=>row(...r,'mini')).join('')+'</div>';
+let family='<div class="box"><div class="bar"><h2>家族の回線　'+lines.length+' / 10</h2></div><p class="sub">同じブランドの家族割を自動計算。最初の回線が各ブランドの主回線です。</p>'+ (lines.length<10?grid([btn('＋ 同じプランで追加','copyLine()','add'),btn('＋ 別プランで追加','chooseBrand()','add')]):'')+'</div>';
+let home='<div class="box"><h2>自宅のネット</h2>'+ (net===1?'':numeric('現在のネット月額（比較する場合のみ）',oldNet||'','oldNet=+this.value;render()'))+'<small>「契約済み・割引のみ」を選ぶと、現在と変更後の両方から固定料金を除きます。</small><p class="sub">世帯に1契約。光＋は2年自動更新の例です。</p>'+grid(nets.map(([a,b,r],j)=>choice(a,j===1?'固定費は合計に含めない':j===6?'端末分割と月月割が重なる月':j===5?'基本料6,380円＋必須機器550円':j>1?'基本料'+yen(b)+'＋指定550円':'おうち割なし',j===1?null:money(b+r),'network('+j+')',net===j)));
+if(unit)home+=tip('複製元の固定月額 '+yen(unit)+' を引き継いでいます。上の選択で変更できます。',true);
+if(net)home+=tip(set?'おうち割はSB・Y!mobileだけに適用。SBは対象回線ごとに−1,100円、Y!は家族割に代わり各−1,650円。スマホデビュープラン2は対象外。':'10Gは指定オプションの条件確認後に下のボタンでおうち割を追加してください。');
+if(net===5)home+=btn((set?'✓ ':'＋ ')+'指定オプション例 550円 ＋ おうち割','set=!set;render()','wide '+(set?'chosen':''));
+if(net===6)home+=btn((mesh?'✓ ':'＋ ')+'メッシュWi-Fi　＋880円','mesh=!mesh;render()','wide '+(mesh?'chosen':''));
+if(net>1)home+='<h2 class="section">固定回線のカード割（B）</h2>'+cards(ncard,false,true)+div+row('固定回線の月額',x.fixed);
+home+='</div>';
+if(!lines.some(a=>a.y===0||a.y===1))home='<div class="box"><h2>自宅のネット</h2>'+numeric('現在の月額',oldNet||'','oldNet=+this.value;render()')+numeric('変更後の月額',unit||'','unit=+this.value;render()')+tip('固定回線の費用を含める場合は両方に月額を入力。セット割は各携帯回線で選択します。')+'</div>';
+let offers='<div class="box"><h2>特別値引き</h2><p class="sub">確認済みの施策だけ追加。月額と一回限りの値引きは分けて表示します。</p>'+promos.map((a,i)=>'<div class="row discount"><span>'+esc(a.name)+'<small class="term">'+period(a)+'</small></span><b>−'+yen(a.amount)+btn('編集','offer('+i+')','ghost')+btn('削除','promos.splice('+i+',1);render()','ghost')+'</b></div>').join('')+btn('＋ 値引きを追加','offer(-1)','wide add')+'</div>';
+let costs='<details id="costs" open class="box"><summary>初期費用を選択　'+yen(x.once)+'</summary><small>ドコモのウェブ・ahamoは0円。楽天は累計4回線目まで0円。番号移行等の免除は別途確認。</small><label>携帯の契約手続き（標準額）'+select(['計上しない','店頭　4,950円／回線','ウェブ　3,850円／回線'],[0,4950,3850].indexOf(fee),'fee=[0,4950,3850][this.selectedIndex];render()')+'</label>'+(net>1?'<label>固定回線の事務手数料・工事費'+select(['計上しない','事務手数料のみ 4,950円',...(net===6?[]:['事務手数料＋無派遣例 10,230円','事務手数料＋派遣例 52,470円'])],installation,'installation=this.selectedIndex;render()')+'</label>':'')+'</details>';
+return rail+linebox+family+home+offers+'<div class="box"><h2>03　乗り換え月</h2>'+form('開通予定日（全回線共通）','<input type="date" value="'+day+'" onchange="if(this.value)day=this.value;render()">')+costs+initial(x)+'</div><div class="box"><h2>04　家族の料金比較</h2>'+comparison(x)+previewButton(x)+'</div>'
+}
+function select(labels,pos,js){return '<select onchange="'+js+'">'+labels.map((s,i)=>'<option '+(i===pos?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
+function period(a){return a.months<0?'一回限り':a.months?'翌月から'+a.months+'カ月間':'毎月（翌月から）'}
+function offer(i){let a=promos[i]||{name:'',amount:'',months:0};modal('<form id="promo"><div class="bar"><h2>特別値引き</h2><button type="button" class="ghost" onclick="pop.close()">閉じる</button></div><label>施策名<input id="pn" maxlength="45" placeholder="例　店舗限定割引" value="'+esc(a.name)+'"></label><label>値引き額（税込・円）<input id="pa" type="number" inputmode="numeric" min="1" max="9999999" required value="'+a.amount+'" placeholder="例　1100"></label><label>期間<select id="pm"><option value="0">毎月</option><option value="-1">一回限り（月額と別表示）</option>'+Array.from({length:60},(_,j)=>'<option value="'+(j+1)+'">'+(j+1)+'カ月間</option>').join('')+'</select></label><p class="sub">月額値引きは全施策が同時に始まる想定です。適用開始日と併用条件をご確認ください。</p><p class="error" id="err"></p><button class="wide primary">反映する</button></form>');$('pm').value=a.months;$('promo').onsubmit=e=>{e.preventDefault();let b={name:$('pn').value.trim()||'特別値引き',amount:+$('pa').value,months:+$('pm').value};let old=promos.slice();promos[i<0?promos.length:i]=b;let x=compute();if(x.cut>x.normal&&b.months>=0){promos=old;$('err').textContent='値引きが月額を超えています。';return}pop.close();render()}}
+function specials(x){return promos.filter(a=>a.months>=0).map(a=>row(esc(a.name)+'<small class="term">'+period(a)+'</small>',-a.amount)).join('')+(x.cut>x.normal?tip('月額を超える値引きがあります。施策を修正してください。',true):'')}
+function oneoff(x){return (x.once||x.spot?div+'<b>月額とは別の費用・特典</b>':'')+(x.fees?row('携帯手数料合計',x.fees):'')+(installation?row('固定手数料・工事費等',x.once-x.fees):'')+promos.filter(a=>a.months<0).map(a=>row(esc(a.name)+'<small class="term">一回限り</small>',-a.amount)).join('')+(x.once?row('初期費用計（特典適用前）',x.once):'')}
+function banner(x){return '<div class="sum"><small>'+x.count+'回線'+(x.fixed?' ＋ 自宅ネット':'')+'　｜　'+(x.cut?'値引き適用中の':'')+'翌月の合計（税込）</small><div class="amount">'+money(x.total)+'</div>'+(x.cut?'<small>特別値引き前　'+yen(x.normal)+'</small>':'')+'</div>'}
+function summary(x){return '<aside class="summary">'+banner(x)+(lines.every(known)&&x.count===lines.length?row('現在の合計',x.old,'key')+row(x.old>=x.total?'月々の節約':'月々の増額',Math.abs(x.old-x.total),'key'):tip('現在と変更後の全回線を選ぶと差額を比較できます。'))+div+row('携帯基本料',x.base)+row('通話・オプション',x.extras)+row('家族・光・親子割等',-x.discount)+div+row('携帯合計',x.mobile)+(x.fixed?row('自宅ネット',x.fixed):net===1?'<small>契約済みの固定料金は含みません</small>':'')+specials(x)+oneoff(x)+div+x.items.map(a=>row(btn(a.title+' ↗','focusLine('+a.i+')','ghost'),a.total)).join('')+previewButton(x)+'<p class="sub section">端末代・従量通話料などは別途。ポイント還元は含みません。</p></aside>'}
+function previewButton(x){return '<button class="wide primary" '+(x.count!==lines.length||x.cut>x.normal?'disabled':'')+' onclick="tab(true)">お客さま用の見積もりを見る　→</button>'}
+
+function paper(x){return '<div class="paper"><div class="bar"><div><span class="tag">SmartSales　／　'+today()+'</span><h2 style="margin:0">'+esc(quotes[qi].name)+'</h2></div><div class="noprint">'+btn('編集に戻る','tab(false)','ghost')+btn('印刷・PDF保存','window.print()','primary')+'</div></div>'+comparison(x)+breakdown(x)+row('携帯料金　'+x.count+'回線',x.mobile,'big')+(net>1?row('自宅のネット',x.fixed,'big'):'')+specials(x)+'<h2>回線ごとの内訳</h2>'+x.items.map(a=>'<div class="item"><small>'+a.title+'　｜　名義 '+(lines[a.i].old===1?'新規':lines[a.i].owner)+' → '+lines[a.i].holder+'</small>'+row(a.desc,a.total,'big')+a.rows.map(r=>row(...r)).join('')+'</div>').join('')+(x.fixed?'<div class="item">'+row(unit?'自宅のネット':nets[net][0],x.fixed,'big')+x.nr.map(r=>row(...r)).join('')+'</div>':net===1?tip('ご契約済みの固定回線料金は合計に含みません。'):'')+oneoff(x)+initial(x)+tip('表示月額は開通翌月の概算です。初月の日割り・割引開始時期により請求額は変わります。携帯端末代、従量通話・対象外通話、各種ユニバーサルサービス料等、未選択の初期費用や解約費用は別途です。ポイント還元は含みません。'+(lines.some(l=>l.c===2)||ncard===2?' ゴールド年会費11,000円は別途です。':'')+(lines.some(l=>l.p<2)?' 無制限プランも直近30日間で300GB超の場合は最大4.5Mbps等の制御があります。':'')+(net===6?' Air端末95,040円を48回払いにし、月月割が重なる月の例です。解約時は割引が終了し残債が残ります。':'')+(net>=2&&net<=5?' 光＋は2年自動更新の例です。更新期間外の解除料・工事費残額、提供地域と指定オプションをご確認ください。':'')+' 各割引は適用条件を満たす場合の試算です。')+'</div>'}
+function render(top=false){
+if(!lines.some(a=>a.y===0||a.y===1)){if(net>1)unit=nets[net][1]+nets[net][2]+(net===5&&set?550:0)+(mesh?880:0)-[0,330,550][ncard];net=ncard=installation=0;set=true;mesh=false}else if(unit){net=0;}
+let x=compute(),open=$('costs')?.open,rail=document.querySelector('.rail')?.scrollLeft||0;
+$('head').innerHTML='<div><div class="logo"><i>S</i> SmartSales</div>'+(lines.length?'<div class="tabs">'+btn('料金を設定','tab(false)',view?'':'on')+'<button class="'+(view?'on':'')+'" onclick="tab(true)" '+(x.count!==lines.length||x.cut>x.normal?'disabled':'')+'>見積もり</button></div><div class="price" aria-live="polite"><small>'+(x.count?'基本料 '+yen(x.base)+' ｜ ':'')+(x.cut?'値引き中 ':'')+'翌月の合計（税込）</small><div class="amount">'+money(x.total)+'</div></div>':'<small>携帯料金シミュレーター</small>')+'</div>';
+app.innerHTML=quoteTabs(x)+(!lines.length?'<div class="hero"><div class="tag">MOBILE PLAN SIMULATOR</div><h1>ブランドを選んで見積もる</h1><p>プランと割引を選ぶと、家族全員の月額がわかります。</p>'+brands('start')+'</div>':view?paper(x):'<div class="bar"><h2>家族の料金シミュレーター</h2>'+btn('最初からやり直す','askReset()','ghost')+'</div><div class="layout"><div>'+editor(lines[idx],x)+'</div>'+summary(x)+'</div>')+'<footer><a href="https://www.softbank.jp/corp/news/press/sbkk/2026/20261116_01/" target="_blank">ワイモバ親子割</a> ／ <a href="https://www.softbank.jp/mobile/special/softbank-debut-wari/" target="_blank">デビューセット割</a> ／ <a href="https://www.docomo.ne.jp/charge/" target="_blank">ドコモ</a> ／ <a href="https://www.au.com/mobile/charge/" target="_blank">au</a><br><a href="https://www.uqwimax.jp/mobile/oshiete/komikomi/" target="_blank">UQ mobile</a> ／ <a href="https://network.mobile.rakuten.co.jp/fee/saikyo-plan/" target="_blank">楽天モバイル</a><br>2026年12月15日版　・　個人向け料金（税込）<br>再読み込みで全見積もりが消えます。必要な見積もりはPDF保存してください。掲載プランは代表例です。料金と適用条件は契約前に公式情報をご確認ください。<br><a target="_blank" rel="noopener" href="https://www.softbank.jp/mobile/price_plan/">SoftBank</a>　／　<a target="_blank" rel="noopener" href="https://www.ymobile.jp/store/sp/sim/">Y!mobile</a></footer>';
+if(open!==undefined&&$('costs'))$('costs').open=open;if(document.querySelector('.rail'))document.querySelector('.rail').scrollLeft=rail;let activeQ=document.querySelector('.quotes .active');if(activeQ)activeQ.parentElement.scrollLeft=activeQ.offsetLeft-12;if(top)window.scrollTo(0,0)}
+start(-1)
+</script></html>
