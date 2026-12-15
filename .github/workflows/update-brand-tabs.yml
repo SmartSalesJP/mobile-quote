@@ -1,0 +1,39 @@
+name: Update brand and segmented tabs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/update-brand-tabs.yml]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply reviewed branding and shared tab design
+        run: |
+          node <<'NODE'
+          const fs=require('fs'),z=require('zlib'),crypto=require('crypto');
+          const patch=JSON.parse(z.gunzipSync(Buffer.from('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','base64')));
+          let html=fs.readFileSync('index.html','utf8');
+          if(crypto.createHash('sha256').update(html).digest('hex')!==patch.base)throw Error('Source changed; review required');
+          for(const [before,after] of patch.replacements){if(!html.includes(before))throw Error('Expected text missing');html=html.replace(before,after)}
+          html=html.replace('</style>',patch.css+'\n</style>');
+          new(require('vm').Script)(html.split('<script>')[1].split('</script>')[0]);
+          fs.writeFileSync('index.html',html);
+          NODE
+      - name: Verify existing calculator behavior
+        run: node siteedit/test.cjs
+      - name: Commit design update
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'Use blue SmartSales logo and shared segmented tabs'
+          git push
+      - name: Publish updated calculator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/${{ github.repository }}/pages/builds
