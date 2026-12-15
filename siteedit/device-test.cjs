@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const file=fs.existsSync('index.html')?'index.html':'siteedit/devices-index.html';
+const ctx=vm.createContext({Intl,Date,Math,console});vm.runInContext(fs.readFileSync(file,'utf8').split('<script>')[1].split('</script>')[0],ctx);
+const run=s=>vm.runInContext(s,ctx);
+run(`for(const family of REQUESTED_FAMILIES)for(let b=0;b<6;b++)if(!DEVICES.some(d=>d.b===b&&d.family===family)&&!CATALOG_GAPS.some(g=>g.b===b&&g.name===family))throw Error('Missing requested family '+b+family);`);
+assert.equal(run('new Set(DEVICES.map(d=>d.id)).size'),run('DEVICES.length'));
+assert(run('DEVICES.every(d=>Number.isFinite(d.price)&&d.price>0&&!!d.maker)'));
+run(`var dl=makeQuote().lines[0];for(let b=0;b<6;b++){dl.brand=b;dl.deviceMaker='';dl.device='';if(!devicePicker(dl).includes('optgroup'))throw Error('No maker groups');for(const d of DEVICES.filter(d=>d.b===b)){dl.device=d.id;dl.contract='mnp';dl.devicePromo=true;if(d.noProgram&&knownProgram(dl))throw Error('Ineligible program enabled');dl.contract='change';if(d.phaseByContract&&d.phaseByContract.change===undefined&&knownProgram(dl))throw Error('MNP schedule leaked into change')}}`);
+assert.equal(run(`DEVICES.find(d=>d.b===4&&d.name==='iPhone 17e 512GB').changeResidual`),90000);
+assert.equal(run(`DEVICES.find(d=>d.b===2&&d.name==='iPhone 16 128GB').residual`),133320);
+assert.equal(run(`DEVICES.find(d=>d.b===0&&d.name==='iPhone 16 128GB').phase`),undefined);
+assert.equal(run(`DEVICES.find(d=>d.b===5&&d.name==='Google Pixel 10a 128GB').price`),99840);
+console.log('PASS: requested families across all six carriers, manufacturer filters, contract restrictions and corrected prices');

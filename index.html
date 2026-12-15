@@ -163,6 +163,112 @@ device(5,'iPhone 17e 256GB',133400,{rak48:true,rakMnp:true,returnFee:3300,source
 device(5,'iPhone 17e 512GB',155600,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/campaign/iphone-discount/'});
 device(5,'nubia S3',25990);device(5,'AQUOS sense11',91920);device(5,'Samsung Galaxy S26',136800);device(5,'Phone (4b)',58900);device(5,'Samsung Galaxy Z Flip8',199900);
 
+// Official carrier catalog audit: 2026-12-15. Gross prices, tax included.
+// Keep existing IDs stable when updating records.
+function putDevice(b,name,price,extra={}){let d=DEVICES.find(x=>x.b===b&&x.name===name);if(d)Object.assign(d,{price,checked:'2026-12-15',...extra});else device(b,name,price,{checked:'2026-12-15',...extra})}
+const DOC_ANDROID='https://www.docomo.ne.jp/product/android_smartphone.html';
+const UQ_PRICES='https://shop.uqmobile.jp/shop/pricelist/';
+const AU_ANDROID='https://www.au.com/mobile/product/smartphone/';
+const RAK_ANDROID='https://network.mobile.rakuten.co.jp/product/smartphone/';
+const SB_ANDROID='https://www.softbank.jp/mobile/products/smartphone/';
+const SB_IPHONE='https://www.softbank.jp/iphone/price-comparison/';
+// Apple: base capacity and additional capacities with an official published price.
+putDevice(0,'iPhone 17 256GB',199440,{phase:[1376,1375,1450,4450],returnFee:22000,source:SB_IPHONE});
+putDevice(0,'iPhone 17 512GB',241200,{phase:[2205,2160,2620,5980],returnFee:22000,source:SB_IPHONE});
+putDevice(0,'iPhone Air 256GB',229680,{phase:[1865,2690,3150,5740],returnFee:22000,source:SB_IPHONE});
+putDevice(0,'iPhone Air 512GB',275760,{phase:[2160,4180,4640,6750],returnFee:22000,source:SB_IPHONE});
+putDevice(0,'iPhone Air 1TB',295200,{phase:[2160,4180,4640,6750],returnFee:22000,source:SB_IPHONE});
+for(const [capacity,price,payment] of [['256GB',419760,9990],['512GB',460080,10890],['1TB',540720,12690],['2TB',661680,15590]])putDevice(0,'iPhone Duo '+capacity,price,{phase:[payment,payment,payment,payment],returnFee:22000,source:SB_IPHONE});
+for(const [capacity,price,phase] of [['128GB',149904,[1,1375,1,2700]],['256GB',171360,[415,1789,415,2700]],['512GB',211680,[1040,2414,1040,2700]]])putDevice(0,'iPhone 16 '+capacity,price,{phase,returnFee:22000,source:SB_IPHONE});
+putDevice(2,'iPhone 17 256GB',199793,{residual:155760,changeResidual:87912,returnFee:22000,source:'https://www.docomo.ne.jp/iphone/'});
+putDevice(2,'iPhone Air 256GB',201300,{residual:138600,changeResidual:141240,returnFee:22000,source:'https://www.docomo.ne.jp/iphone/'});
+putDevice(2,'iPhone 16 128GB',166210,{residual:133320,changeResidual:79464,returnFee:22000,source:'https://www.docomo.ne.jp/iphone/'});
+putDevice(5,'iPhone 17 256GB',176800,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/iphone-17/'});
+putDevice(5,'iPhone Air 256GB',185900,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/iphone-air/'});
+putDevice(5,'iPhone Air 512GB',231800,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/iphone-air/'});
+putDevice(5,'iPhone Air 1TB',277800,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/iphone-air/'});
+putDevice(5,'iPhone 16 128GB',156700,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/iphone-16/'});
+for(const [capacity,price] of [['512GB',307600],['1TB',391200],['2TB',505600]])putDevice(5,'iPhone 18 Pro '+capacity,price,{rak48:true,returnFee:3300,source:'https://network.mobile.rakuten.co.jp/product/iphone/fee/'});
+// SoftBank Android: advertised MNP repayment profiles apply only to that contract.
+const wrongPixel=DEVICES.find(d=>d.b===0&&d.name==='Google Pixel 11 128GB');if(wrongPixel)wrongPixel.name='Google Pixel 11 256GB';
+putDevice(0,'Google Pixel 11 256GB',167040,{phaseByContract:{mnp:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/google-pixel/google-pixel-11/'});
+putDevice(0,'Google Pixel 10a 128GB',108720,{phaseByContract:{mnp:1,new:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/google-pixel/google-pixel-10a/'});
+putDevice(0,'Samsung Galaxy S26 256GB',159840,{phaseByContract:{mnp:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/samsung-galaxy/samsung-galaxy-s26/'});
+putDevice(0,'Samsung Galaxy A57 5G 128GB',93600,{phaseByContract:{mnp:1,new:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/samsung-galaxy/samsung-galaxy-a57-5g/'});
+putDevice(0,'motorola signature 256GB',175680,{source:'https://www.softbank.jp/mobile/products/smartphone/motorola-signature/'});
+putDevice(0,'moto g37 128GB',21984,{source:SB_ANDROID,noProgram:true});
+putDevice(0,'motorola razr 60s 256GB',119520,{source:SB_ANDROID});
+putDevice(0,'motorola edge 60s pro 256GB',88560,{source:SB_ANDROID});
+putDevice(0,'Xperia 1 VIII 256GB',274320,{phaseByContract:{mnp:5760},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/xperia1m8/'});
+putDevice(0,'Xperia 10 VIII 128GB',104400,{phaseByContract:{mnp:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/xperia10m8/'});
+putDevice(0,'Xperia 1 VII 256GB',247680,{source:SB_ANDROID});
+putDevice(0,'Xperia 10 VII 128GB',88560,{source:SB_ANDROID});
+putDevice(0,'AQUOS R11 256GB',156960,{source:SB_ANDROID});
+putDevice(0,'AQUOS sense10 128GB',69840,{source:SB_ANDROID});
+putDevice(0,'AQUOS R10 256GB',129888,{source:SB_ANDROID});
+putDevice(0,'シンプルスマホ8 64GB',69840,{phaseByContract:{mnp:990},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/simple-sumaho8/'});
+putDevice(0,'OPPO Find X9 512GB（Free Style）',149808,{noProgram:true,source:'https://www.softbank.jp/online-shop/special/products/features/freestyle/',note:'SIMフリー端末。ポイント還元を端末値引きとして差し引きません。'});
+// Y!mobile: gross price and actual MNP cash/48-installment schedules are distinct.
+for(const [name,price,first,last,total,cash,slug] of [
+ ['Google Pixel 10a 128GB',108720,1,4069,97680,92160,'pixel10a'],
+ ['moto g66y 5G 128GB',26640,1,649,15600,9800,'motog66y'],
+ ['AQUOS wish6 128GB',46224,1,1465,35184,29664,'wish6'],
+ ['OPPO Reno15 A 128GB',48960,340,1240,37920,29800,'reno15a'],
+ ['かんたんスマホ5',46800,1,1949,46800,29800,'kantan5'],
+ ['らくらくスマートフォン a',26640,1,1109,26640,4980,'rakurakua']
+])putDevice(1,name,price,{scheduleMnp:{first,last,total},onlyML:true,cashMnp:cash,returnFee:0,source:'https://ymobile-store.yahoo.co.jp/lineup/'+slug+'/'});
+// docomo: 2026-12-11 gross prices and contract-specific program residuals.
+for(const [name,price,residual,changeResidual] of [
+ ['Google Pixel 10a 128GB',108570,64680,42768],['Google Pixel 11 256GB',152680,108768,62040],
+ ['Samsung Galaxy S26 SC-51G 256GB',164120,108768,76560],['Samsung Galaxy S26+ SC-52G 256GB',202730,110880,97680],['Samsung Galaxy S26 Ultra SC-53G 256GB',240790,121440,109560],
+ ['Samsung Galaxy A57 5G SC-54G',95480,51480,42240],['motorola razr 60d M-51F',93445,66000,87912],
+ ['Xperia 10 VIII SO-52G',106040,36960,31680],['Xperia 1 VIII SO-51G',272910,95040,81840],
+ ['AQUOS R11 SH-51G',151470,62040,62040],['AQUOS sense10 SH-53F',73370,22440,18480],['AQUOS R10 SH-51F',121220,52800,52800]
+])putDevice(2,name,price,{residual,changeResidual,returnFee:22000,source:DOC_ANDROID,programSource:'https://www.docomo.ne.jp/campaign_event/kaedoki_program/'});
+for(const [name,price] of [['Samsung Galaxy A25 5G SC-53F',22000],['moto g37 M-51G',22000],['AQUOS wish5 SH-52F',35970],['AQUOS sense9 SH-53E',67100]])putDevice(2,name,price,{noProgram:true,source:DOC_ANDROID});
+putDevice(2,'Xperia 1 VII SO-51F',236830,{residual:77880,changeResidual:77880,returnFee:22000,changeFee:0,source:DOC_ANDROID});
+putDevice(2,'AQUOS R9 pro SH-54E',165880,{residual:73920,returnFee:0,source:DOC_ANDROID});
+putDevice(2,'らくらくスマートフォン F-53E',67144,{noProgram:true,source:'https://www.docomo.ne.jp/product/f53e/index.html'});
+// au: gross price from current product lineup; no unverified program residual is inferred.
+for(const [name,price] of [
+ ['Google Pixel 10a 128GB',94800],['Google Pixel 11 256GB',156800],['Samsung Galaxy S26 256GB',136800],['Samsung Galaxy S26+ 256GB',179800],['Samsung Galaxy S26 Ultra 256GB',241800],
+ ['Samsung Galaxy A25 5G 64GB',22001],['OPPO Find X9 512GB',112800],['OPPO A5 5G 128GB',22001],
+ ['Xperia 1 VIII 256GB',269800],['Xperia 10 VIII 128GB',98800],['Xperia 10 VII 128GB',82800],['AQUOS sense10 128GB',61900],
+ ['らくらくスマートフォン Lite 64GB',32800],['BASIO active3 64GB',49800]
+])putDevice(3,name,price,{source:AU_ANDROID});
+// UQ: residual columns differ between MNP/new and device changes.
+for(const [name,price,residual,changeResidual,mnpDiscount] of [
+ ['Google Pixel 10a 128GB',94800,50753,35200,44000],['Xperia 10 VII 128GB',82800,31900,31900,22000],
+ ['AQUOS sense10 128GB',61900,30000,30000,22000],['OPPO Reno15 A 128GB',54500,12700,9700,22000],
+ ['OPPO A5 5G 128GB',22001,5454,5454,16500],['OPPO Reno13 A 128GB',31900,9853,6600,22000],
+ ['Samsung Galaxy A25 5G 64GB',22001,5454,3254,11000],['らくらくスマートフォン Lite 64GB',32800,10753,10753,22000],
+ ['BASIO active3 64GB',49800,27753,10100,22000]
+])putDevice(4,name,price,{residual,changeResidual,mnpDiscount,returnFee:0,source:UQ_PRICES});
+// Rakuten: cash prices; points stay separate from payable device cost.
+for(const [name,price,slug] of [
+ ['Google Pixel 10a 128GB',99840,'google-pixel-10a'],['Google Pixel 10 128GB',136990,'google-pixel-10'],['Google Pixel 11 256GB',139900,'google-pixel-11'],
+ ['Samsung Galaxy A25 5G 64GB',22001,'galaxy-a25-5g'],['Samsung Galaxy S26+ 256GB',169920,'galaxy-s26-plus'],['Samsung Galaxy S26 Ultra 256GB',219840,'galaxy-s26-ultra'],
+ ['OPPO Reno15 A 128GB',57990,'reno15-a'],['OPPO Reno13 A 128GB',43890,'reno13-a'],['OPPO A5 5G 128GB',31990,'oppo-a5-5g'],
+ ['motorola edge 70 fusion 256GB',64900,'motorola-edge-70-fusion'],['moto g37j 128GB',22001,'moto-g37j'],
+ ['AQUOS wish6 128GB',44900,'aquos-wish6'],['AQUOS wish5 64GB',31900,'aquos-wish5'],['AQUOS sense10 128GB',59900,'aquos-sense10'],['AQUOS R10 256GB',109990,'aquos-r10'],['AQUOS sense9 128GB',55900,'aquos-sense9']
+])putDevice(5,name,price,{source:'https://network.mobile.rakuten.co.jp/product/smartphone/'+slug+'/'});
+putDevice(5,'Google Pixel 10a 128GB',99840,{rak48:true,rakCampaignMonthly:990});
+putDevice(5,'Google Pixel 10 128GB',136990,{rak48:true,rakCampaignMonthly:2034});
+putDevice(5,'Google Pixel 11 256GB',139900,{rak48:true,rakCampaignMonthly:1990});
+const CATALOG_SOURCES=['https://www.softbank.jp/mobile/products/smartphone/','https://ymobile-store.yahoo.co.jp/lineup/','https://www.docomo.ne.jp/product/android_smartphone.html','https://www.au.com/mobile/product/smartphone/','https://shop.uqmobile.jp/shop/pricelist/','https://network.mobile.rakuten.co.jp/product/'];
+const CATALOG_GAPS=[];
+// Display requested series without manufacturing prices for unlisted products.
+const REQUESTED_FAMILIES=['iPhone 17','iPhone 17e','iPhone 18 Pro','iPhone Air','iPhone Duo','iPhone 16','Google Pixel 10a','Google Pixel 10','Google Pixel 11','Samsung Galaxy S26','Samsung Galaxy A57','Samsung Galaxy A25','OPPO','motorola','Xperia','AQUOS','らくらく'];
+putDevice(3,'OPPO Reno13 A 128GB',31900,{source:'https://www.au.com/mobile/product/smartphone/oppo_reno13_a/'});
+putDevice(3,'OPPO Find X10 512GB',199800,{source:'https://www.au.com/mobile/product/smartphone/oppo_find_x10/',note:'2026年12月17日発売予定。予約時の表示価格。'});
+putDevice(5,'OPPO Find X10 512GB',174990,{source:'https://network.mobile.rakuten.co.jp/product/',note:'2026年12月17日発売予定。予約時の表示価格。'});
+putDevice(4,'iPhone 17e 512GB',186800,{changeResidual:90000});
+const sb16=DEVICES.find(d=>d.b===0&&d.name==='iPhone 16 128GB');delete sb16.phase;sb16.note='公開価格表の本体総額と分割内訳に差異があるため、返却条件は個別に確認してください。';
+const familyOf=n=>n.startsWith('iPhone 17e')?'iPhone 17e':n.startsWith('iPhone 17 ')?'iPhone 17':n.startsWith('iPhone 18 Pro')?'iPhone 18 Pro':n.startsWith('iPhone 16 ')?'iPhone 16':n.startsWith('Google Pixel 10a')?'Google Pixel 10a':n.startsWith('Google Pixel 10 ')?'Google Pixel 10':n.startsWith('Google Pixel 11 ')?'Google Pixel 11':n.startsWith('iPhone Air')?'iPhone Air':n.startsWith('iPhone Duo')?'iPhone Duo':n.includes('Galaxy S26')?'Samsung Galaxy S26':n.includes('Galaxy A57')?'Samsung Galaxy A57':n.includes('Galaxy A25')?'Samsung Galaxy A25':n.startsWith('OPPO')?'OPPO':/^(motorola|moto )/.test(n)?'motorola':n.startsWith('Xperia')?'Xperia':n.startsWith('AQUOS')?'AQUOS':/らくらく|シンプルスマホ|かんたんスマホ|BASIO/.test(n)?'らくらく':'その他';
+for(const d of DEVICES){d.family=familyOf(d.name);d.checked=d.checked||'2026-12-15';d.maker=d.name.startsWith('iPhone')?'Apple':d.name.includes('Pixel')?'Google':d.name.includes('Galaxy')?'Samsung':d.name.startsWith('OPPO')?'OPPO':/^(motorola|moto )/.test(d.name)?'motorola':d.name.startsWith('Xperia')?'Sony':/AQUOS|シンプルスマホ/.test(d.name)?'SHARP':/らくらく|arrows/.test(d.name)?'FCNT':/かんたんスマホ|BASIO/.test(d.name)?'かんたん・BASIO':'その他'}
+
+for(let b=0;b<6;b++)for(const name of REQUESTED_FAMILIES)if(!DEVICES.some(d=>d.b===b&&d.family===name))CATALOG_GAPS.push({b,name,status:b===0&&['Google Pixel 10','Samsung Galaxy A25'].includes(name)?'公式掲載あり・現在の価格要確認':'現在の公式販売一覧に価格掲載なし・取扱／在庫を要確認'});
+
 const clone=o=>JSON.parse(JSON.stringify(o));
 const sum=(a,f=x=>x)=>a.reduce((s,x)=>s+f(x),0);
 const findPlan=id=>PLANS.find(p=>p.id===id);
@@ -212,6 +318,8 @@ return {rows,total:Math.max(0,total),base:p.price,extras:sum(rows.filter(r=>r[1]
 function deviceTerms(q,l){let d=findDevice(l.device);if(!d&&l.device!=='custom')return {monthly:0,upfront:0,rows:[],valid:true,stop:0};
 if(!d){if(l.customPrice===null)return {monthly:0,upfront:0,rows:[],valid:false,warning:'公式で確認した機種価格を入力してください。'};d={name:'個別の端末',b:l.brand,price:l.customPrice,residual:l.customResidual,returnFee:l.customFee,source:SOURCES[['sb','ym','doc','au','uq','rak'][l.brand]]}}
 let p=findPlan(l.plan),mnp=l.contract==='mnp',promo=l.devicePromo&&mnp,price=d.price,discount=0,method=l.method,rows=[['機種代金（割引前）',price]],count=method==='program'?(l.brand===2||l.brand===3||l.brand===4?23:24):+method||0,waived=0,returnFee=0,first=0,regular=0,valid=true,warning='',schedule;
+if(method==='program'&&d.noProgram)return {monthly:0,upfront:0,rows,valid:false,warning:'この機種の返却プログラムは対象外、または公式条件の確認が必要です。通常購入を選択してください。'};
+if(d.phaseByContract&&method==='48'&&d.phaseByContract[l.contract]!==undefined)schedule={first:d.phaseByContract[l.contract],last:(price-d.phaseByContract[l.contract]*24)/24,total:price};
 if(d.b!==l.brand)return {monthly:0,upfront:0,rows:[],valid:false,warning:'端末のキャリアを選び直してください。'};
 let ymOffer=promo&&d.onlyML&&['ym-m','ym-l'].includes(l.plan)&&Number.isInteger(l.oldBrand)&&![0,1].includes(l.oldBrand);
 if(l.brand===1&&d.scheduleMnp){if(method==='program'||method==='48'){if(ymOffer){schedule=d.scheduleMnp;discount=price-schedule.total}else if(l.contract==='change'&&d.scheduleChange){schedule=d.scheduleChange}else if(method==='program'){valid=false;warning='この契約種別の公式分割内訳は未登録です。個別料金入力で確認額を設定できます。'}}else if(method==='cash'&&ymOffer&&d.cashMnp!==undefined)discount=price-d.cashMnp;
@@ -220,10 +328,10 @@ if(promo&&d.mnpDiscount&&((l.brand===4&&l.data&&l.oldBrand!==3)||(l.brand===3&&[
 discount=Math.max(0,Math.min(price,discount));let paid=price-discount;
 if(discount)rows.push(['対象の端末購入キャンペーン',-discount]);
 if(method==='program'){
-if(d.phase){regular=d.phase[['mnp','new','port','change'].indexOf(l.contract)]||d.phase[3];first=regular;waived=paid-regular*24;returnFee=d.returnFee||0;
+if(d.phaseByContract){let pay=d.phaseByContract[l.contract];if(pay===undefined){valid=false;warning='この購入種別の公式分割・残価条件は未確認です。個別入力で確認済み価格を設定してください。'}else{regular=first=pay;waived=paid-pay*24;returnFee=d.returnFee||0}}else if(d.phase){regular=d.phase[['mnp','new','port','change'].indexOf(l.contract)]||d.phase[3];first=regular;waived=paid-regular*24;returnFee=d.returnFee||0;
 }else if(schedule){first=regular=schedule.first;waived=schedule.last*24;returnFee=0;
-}else if(d.residual!==undefined&&d.residual!==null){waived=l.contract==='change'&&d.changeResidual!==undefined?d.changeResidual:d.residual;let pre=paid-waived;if(pre<0){valid=false;warning='残価と購入割引の組み合わせを確認してください。'}regular=Math.floor(Math.max(0,pre)/23);first=Math.max(0,pre)-regular*22;if(d.returnFee===null){valid=false;warning='この機種の特典利用料が未確認です。公式で確認後「個別料金入力」で設定してください。'}else returnFee=d.returnFee||0;
-}else if(d.rak48){if(!l.cardRak){valid=false;warning='買い替え超トクプログラムは楽天カードの48回払いを確認してください。'}regular=Math.floor(paid/48);first=regular;waived=paid-regular*24;if(promo&&d.rakMnp){first=regular=1;waived=paid-24}returnFee=3300;
+}else if(d.residual!==undefined&&d.residual!==null){waived=l.contract==='change'&&d.changeResidual!==undefined?d.changeResidual:d.residual;let pre=paid-waived;if(pre<0){valid=false;warning='残価と購入割引の組み合わせを確認してください。'}regular=Math.floor(Math.max(0,pre)/23);first=Math.max(0,pre)-regular*22;if(d.returnFee===null){valid=false;warning='この機種の特典利用料が未確認です。公式で確認後「個別料金入力」で設定してください。'}else returnFee=l.contract==='change'&&d.changeFee!==undefined?d.changeFee:d.returnFee||0;
+}else if(d.rak48){if(!l.cardRak){valid=false;warning='買い替え超トクプログラムは楽天カードの48回払いを確認してください。'}regular=Math.floor(paid/48);first=regular;waived=paid-regular*24;if(d.rakCampaignMonthly!==undefined){if(promo){first=regular=d.rakCampaignMonthly;waived=paid-first*24}else{valid=false;warning='この機種はMNP特価の公式分割条件のみ登録しています。その他の契約は通常分割または個別入力を選択してください。'}}else if(promo&&d.rakMnp){first=regular=1;waived=paid-24}returnFee=3300;
 }else{valid=false;warning='この機種の公式残価・返却条件は未登録です。一括・通常分割または確認済みの個別料金をご利用ください。'}
 if(l.replacement&&[0,2,3].includes(l.brand))returnFee=0;
 rows.push(['返却・査定で支払い不要となる残額',-Math.max(0,waived),'ドコモは23カ月目、その他は25カ月目の返却を想定']);rows.push(['返却時の特典利用料・手数料',returnFee]);
@@ -252,14 +360,14 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const bt=(s,js,c='')=>'<button class="'+c+'" onclick="'+js+'">'+s+'</button>';
 const segment=(s,js,active)=>'<button type="button" class="'+(active?'is-active':'')+'" aria-pressed="'+active+'" onclick="'+js+'">'+s+'</button>';
 const num=(s,v,js,placeholder='')=>'<label>'+s+'<input type="number" inputmode="numeric" min="0" max="9999999" value="'+(v??'')+'" placeholder="'+placeholder+'" onchange="if(this.validity.valid){'+js+'}"></label>';
-const sel=(s,options,value,js)=>'<label>'+s+'<select onchange="'+js+'">'+options.map(x=>'<option value="'+esc(x[0])+'" '+(String(x[0])===String(value)?'selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></label>';
+const sel=(s,options,value,js)=>'<label>'+s+'<select onchange="'+js+'">'+options.map(x=>'<option value="'+esc(x[0])+'" '+(String(x[0])===String(value)?'selected':'')+(x[2]?' disabled':'')+'>'+esc(x[1])+'</option>').join('')+'</select></label>';
 const cb=(s,v,js)=>'<label class="check"><input type="checkbox" '+(v?'checked':'')+' onchange="'+js+'"><span>'+s+'</span></label>';
 const row=(s,v,term='',big=false)=>'<div class="row '+(v<0?'discount ':'')+(big?'big':'')+'"><span>'+esc(s)+(term?'<small class="term">'+esc(term)+'</small>':'')+'</span><b>'+fmt(v)+'</b></div>';
 const note=s=>'<div class="note">'+s+'</div>',box=(title,h)=>'<section class="box"><h2>'+title+'</h2>'+h+'</section>',grid=h=>'<div class="grid">'+h+'</div>';
 const link=(url,s='公式の料金・条件')=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+s+' ↗</a>';
 const optionsPlans=b=>[['','プランを選択'],...PLANS.filter(p=>p.b===+b).map(p=>[p.id,p.name+'　'+p.gb+'　基本料 '+yen(p.price)])];
 const cards=b=>b<=1?[[0,'指定なし'],[1,'PayPayカード'],[2,'PayPayカード ゴールド']]:b===2?[[0,'指定なし'],[1,'dカード'],[2,'dカード GOLD／GOLD U／PLATINUM']]:[[0,'指定なし'],[1,'au PAY カード'],[2,'au PAY ゴールドカード']];
-function setLine(key,value){let l=L();l[key]=value;if(key==='brand'){Object.assign(l,{plan:'',talk:0,card:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',method:'cash',devicePromo:false,replacement:false})}
+function setLine(key,value){let l=L();l[key]=value;if(key==='brand'){Object.assign(l,{plan:'',talk:0,card:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',deviceMaker:'',method:'cash',devicePromo:false,replacement:false})}
 if(key==='plan'){l.talk=0;l.child=l.cardBoost=l.data=false;l.parent='';l.devicePromo=false}
 if(key==='oldBrand'){l.oldPlan='';l.oldCard=l.oldTalk=0;l.oldBill=null;l.oldGroup=1;l.oldElectric=false;l.oldLong=0;l.oldStep=0}
 if(key==='oldPlan'){l.oldTalk=l.oldCard=l.oldLong=0;l.oldBill=null;l.oldElectric=false}
@@ -295,9 +403,20 @@ if(p.kind==='debut'){h+=cb('対象ケータイからスマホへの変更',l.fea
 if(l.brand===5)h+=cb('累計5回線目以降の契約手数料を計上',l.rakFee,"setLine('rakFee',this.checked)");
 let item=x.items.find(a=>a.l.id===l.id);h+='<div class="linebill">'+row('割引前の基本料・オプション計',item.base+item.extras)+item.rows.filter(r=>r[1]<0).map(r=>row(...r)).join('')+row('割引後の通信月額',item.total-item.deviceMonthly,'',true)+'</div>';
 return box('02　変更後の契約',h)}
-function deviceUI(q,l){if(l.brand<0||!findPlan(l.plan))return '';let d=findDevice(l.device),a=deviceTerms(q,l);let h=grid(sel('端末の購入種別',[['mnp','他社から乗り換え（MNP）'],['new','新規番号'],['port','同一グループから番号移行'],['change','機種変更']],l.contract,"setLine('contract',this.value)")+sel('端末', [['','購入しない・今の端末を使用'],...DEVICES.filter(d=>d.b===l.brand).map(d=>[d.id,d.name+'　'+yen(d.price)]),['custom','その他の機種・公式価格を個別入力']],l.device,"setLine('device',this.value)"));
-if(!l.device)return box('03　端末の買い方',h);
-let methods=[['cash','一括払い'],['24','通常の24回払い'],...([2,3,4].includes(l.brand)?[['36','通常の36回払い']]:[]),...([0,1,5].includes(l.brand)?[['48','通常の48回払い']]:[]),['program',PROGRAMS[l.brand]+'・'+(l.brand===2?'23':'25')+'カ月目返却']];
+function deviceMakerChange(value){let l=L();l.deviceMaker=value;l.device='';l.method='cash';l.devicePromo=l.replacement=l.cardRak=false;render()}
+function devicePicker(l){let all=DEVICES.filter(d=>d.b===l.brand),makers=[...new Set(all.map(d=>d.maker))].sort((a,b)=>a.localeCompare(b,'en')),maker=l.deviceMaker||'';if(!makers.includes(maker))maker='';
+let h=sel('端末メーカー',[['','すべてのメーカー'],...makers.map(m=>[m,m])],maker,'deviceMakerChange(this.value)');
+h+='<label>端末<select onchange="setLine(\'device\',this.value)"><option value="" '+(!l.device?'selected':'')+'>購入しない・今の端末を使用</option>';
+for(const m of makers.filter(m=>!maker||m===maker)){h+='<optgroup label="'+esc(m)+'">';for(const d of all.filter(d=>d.maker===m).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})))h+='<option value="'+esc(d.id)+'" '+(l.device===d.id?'selected':'')+'>'+esc(d.name)+'　定価 '+yen(d.price)+'</option>';h+='</optgroup>'}
+let gaps=CATALOG_GAPS.filter(g=>g.b===l.brand);if(!maker&&gaps.length)h+='<optgroup label="取扱未掲載・価格要確認">'+gaps.map(g=>'<option disabled>'+esc(g.name)+'：'+esc(g.status)+'</option>').join('')+'</optgroup>';
+h+='<option value="custom" '+(l.device==='custom'?'selected':'')+'>その他の機種・公式価格を個別入力</option></select></label>';
+return h+'<small class="term">通常価格（税込）から選びます。対象の購入割引は条件確認後、内訳で差し引きます。</small>'}
+function catalogStatusUI(l){let gaps=CATALOG_GAPS.filter(g=>g.b===l.brand);return '<details class="catalog-status"><summary>指定シリーズの取扱確認・公式資料</summary><p>確認日：2026年12月15日。キャリアで取り扱う機種・容量は異なります。在庫・店頭価格は別途確認してください。</p>'+gaps.map(g=>'<p><b>'+esc(g.name)+'</b><br>'+esc(g.status)+'</p>').join('')+link(CATALOG_SOURCES[l.brand],'このキャリアの公式販売一覧')+'<p>返却プログラムは登録した契約条件のみ試算。残価・利用料が未確認の条件は確定額として表示しません。</p></details>'}
+function knownProgram(l){let d=findDevice(l.device);if(l.device==='custom')return true;if(!d||d.noProgram)return false;if(d.phaseByContract)return d.phaseByContract[l.contract]!==undefined;if(d.rakCampaignMonthly!==undefined)return l.contract==='mnp'&&l.devicePromo;if(d.rak48||d.phase||d.residual!==undefined)return true;if(d.scheduleMnp)return l.contract==='change'?!!d.scheduleChange:l.contract==='mnp';return false}
+
+function deviceUI(q,l){if(l.brand<0||!findPlan(l.plan))return '';let d=findDevice(l.device),a=deviceTerms(q,l);let h=grid(sel('端末の購入種別',[['mnp','他社から乗り換え（MNP）'],['new','新規番号'],['port','同一グループから番号移行'],['change','機種変更']],l.contract,"setLine('contract',this.value)")+devicePicker(l));
+h+=catalogStatusUI(l);if(!l.device)return box('03　端末の買い方',h);
+let methods=[['cash','一括払い'],['24','通常の24回払い'],...([2,3,4].includes(l.brand)?[['36','通常の36回払い']]:[]),...([0,1,5].includes(l.brand)?[['48','通常の48回払い']]:[]),['program',PROGRAMS[l.brand]+'・'+(l.brand===2?'23':'25')+'カ月目返却'+(knownProgram(l)?'':'（条件未確認・個別入力へ）'),!knownProgram(l)]];
 h+=sel('端末の支払い方法',methods,l.method,"setLine('method',this.value)");
 if(l.device==='custom')h+=note('公式の機種価格・残価・利用料を確認して入力できます。')+num('確認済みの端末価格',l.customPrice,"setLine('customPrice',this.value===''?null:+this.value)")+(l.method==='program'?num('確認済みの最終回残価',l.customResidual,"setLine('customResidual',this.value===''?null:+this.value)")+num('確認済みの返却時特典利用料',l.customFee,"setLine('customFee',this.value===''?null:+this.value)"):'');
 h+=cb('掲載のオンライン購入キャンペーンの条件を確認',l.devicePromo,"setLine('devicePromo',this.checked)");
@@ -306,7 +425,7 @@ if(l.brand===1)h+=note('掲載MNP特価はシンプル3 M/L、SB・LINEMO等の�
 if(l.method==='program'){if(l.brand===5)h+=cb('楽天カードで48回払い',l.cardRak,"setLine('cardRak',this.checked)");if([0,2,3].includes(l.brand))h+=cb('返却時に対象機種へ買い替える特典の条件を確認',l.replacement,"setLine('replacement',this.checked)");h+=note('返却・査定を完了する条件で試算します。傷や故障による追加負担、補償サービス料は別途です。')}
 h+=a.rows.map(r=>row(...r)).join('');if(!a.valid)h+='<p class="error">'+esc(a.warning)+'</p>';
 if(a.program&&a.valid)h+=row('通常購入の支払いから軽減される額',Math.max(0,a.waived-a.returnFee),'購入値引きと返却時の残額免除は別々に表示');
-if(d?.source)h+=link(d.source,'この機種の公式価格');h+='<small class="term">2026年12月15日確認。通常分割の端数は初回に加算する概算。各店舗・容量・購入日で価格は異なります。</small>'+(l.method==='program'?link(PROGRAM_LINKS[l.brand],'購入プログラムの公式条件'):'');
+if(d?.note)h+=note(esc(d.note));if(d?.source)h+=link(d.source,'この機種の公式価格');h+='<small class="term">2026年12月15日確認。通常分割の端数は初回に加算する概算。各店舗・容量・購入日で価格は異なります。</small>'+(l.method==='program'?link(PROGRAM_LINKS[l.brand],'購入プログラムの公式条件'):'');
 return box('03　端末の買い方',h)}
 function netSet(key,value){let q=Q();q[key]=value;if(key==='netOld')q.oldNetOptions=false;if(key==='netNew')q.newNetOptions=false;render()}
 function netProvider(side,provider){let q=Q(),key=side==='old'?'netOld':'netNew';q[key]=(NETS.find(n=>n.provider===provider&&!n.legacy)||NETS[0]).id;q[side==='old'?'oldNetOptions':'newNetOptions']=false;render()}
