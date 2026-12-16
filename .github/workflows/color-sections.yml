@@ -1,0 +1,37 @@
+name: Color mobile network and initial cost sections
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/color-sections.yml]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply section colors
+        run: |
+          node <<'NODE'
+          const fs=require('fs'),crypto=require('crypto'),vm=require('vm');
+          const patch=JSON.parse(Buffer.from('eyJiYXNlIjoiNmU0ZThjM2U1OTBmODEyNGVkN2Q4NjI3MjU3YTNiNWI4NTQ4M2NkZjc4NTFhYjA3OTY2ZWFiMTYzNzljNjA1NiIsInJlcGxhY2VtZW50cyI6W1siYm94PSh0aXRsZSxoKT0+JzxzZWN0aW9uIGNsYXNzPVwiYm94XCI+PGgyPicrdGl0bGUrJzwvaDI+JytoKyc8L3NlY3Rpb24+JyIsImJveD0odGl0bGUsaCk9PntsZXQgY2F0ZWdvcnk9L14wWzEtNF0vLnRlc3QodGl0bGUpPydtb2JpbGUnOi9eMDUvLnRlc3QodGl0bGUpPyduZXR3b3JrJzovXjA3Ly50ZXN0KHRpdGxlKT8nY29zdCc6Jyc7cmV0dXJuICc8c2VjdGlvbiBjbGFzcz1cImJveCcrKGNhdGVnb3J5PycgY2F0ZWdvcnktJytjYXRlZ29yeTonJykrJ1wiPjxoMj4nK3RpdGxlKyc8L2gyPicraCsnPC9zZWN0aW9uPid9Il0sWyJmdW5jdGlvbiBmaXJzdFVJKHEpe2xldCB4PWNvbXB1dGUocSwyKTtyZXR1cm4gJzxkaXYgY2xhc3M9XCJpbml0aWFsXCI+IiwiZnVuY3Rpb24gZmlyc3RVSShxKXtsZXQgeD1jb21wdXRlKHEsMik7cmV0dXJuICc8ZGl2IGNsYXNzPVwiaW5pdGlhbCBjYXRlZ29yeS1jb3N0XCI+Il0sWyJ4Lml0ZW1zLm1hcChhPT4nPGRpdiBjbGFzcz1cIml0ZW1cIj48c21hbGw+JyIsInguaXRlbXMubWFwKGE9Pic8ZGl2IGNsYXNzPVwiaXRlbSBjYXRlZ29yeS1tb2JpbGVcIj48c21hbGw+JyJdLFsiaWYocS5uZXRJbmNsdWRlKWgrPSc8ZGl2IGNsYXNzPVwiaXRlbVwiPjxoMj7oh6rlroXjg43jg4Pjg4jjga7lhoXoqLM8L2gyPiciLCJpZihxLm5ldEluY2x1ZGUpaCs9JzxkaXYgY2xhc3M9XCJpdGVtIGNhdGVnb3J5LW5ldHdvcmtcIj48aDI+6Ieq5a6F44ON44OD44OI44Gu5YaF6KizPC9oMj4nIl0sWyJhcHAuaW5uZXJIVE1MPW5hditib2R5KyIsImFwcC5pbm5lckhUTUw9bmF2Kyc8ZGl2IGNsYXNzPVwiY2F0ZWdvcnktbGVnZW5kXCIgYXJpYS1sYWJlbD1cIuaeoOe3muOBruiJsuWIhuOBkVwiPjxzcGFuIGNsYXNzPVwia2V5LW1vYmlsZVwiPuODouODkOOCpOODqzwvc3Bhbj48c3BhbiBjbGFzcz1cImtleS1uZXR3b3JrXCI+44ON44OD44OIPC9zcGFuPjxzcGFuIGNsYXNzPVwia2V5LWNvc3RcIj7liJ3mnJ/osrvnlKg8L3NwYW4+PC9kaXY+Jytib2R5KyJdLFsiPC9zdHlsZT4iLCJcbi8qIFNoYXJlZCBzZWN0aW9uIGNvbG9ycyBpbiBlZGl0aW5nIGFuZCBjdXN0b21lciBlc3RpbWF0ZXMuICovXG4uY2F0ZWdvcnktbW9iaWxley0tc2VjdGlvbi1jb2xvcjojNTg5NmRlOy0tc2VjdGlvbi10aW50OiNmMmY3ZmZ9XG4uY2F0ZWdvcnktbmV0d29ya3stLXNlY3Rpb24tY29sb3I6IzIyOWE3OTstLXNlY3Rpb24tdGludDojZWZmYWY1fVxuLmNhdGVnb3J5LWNvc3R7LS1zZWN0aW9uLWNvbG9yOiNkNzhkMmU7LS1zZWN0aW9uLXRpbnQ6I2ZmZjdlYn1cbi5ib3guY2F0ZWdvcnktbW9iaWxlLC5ib3guY2F0ZWdvcnktbmV0d29yaywuYm94LmNhdGVnb3J5LWNvc3QsLnBhcGVyIC5pdGVtLmNhdGVnb3J5LW1vYmlsZSwucGFwZXIgLml0ZW0uY2F0ZWdvcnktbmV0d29yaywuaW5pdGlhbC5jYXRlZ29yeS1jb3N0e2JvcmRlcjoycHggc29saWQgdmFyKC0tc2VjdGlvbi1jb2xvcik7Ym9yZGVyLWxlZnQtd2lkdGg6NXB4O2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE4MGRlZyx2YXIoLS1zZWN0aW9uLXRpbnQpIDAsd2hpdGUgMTE1cHgpO31cbi5wYXBlciAuaXRlbS5jYXRlZ29yeS1tb2JpbGUsLnBhcGVyIC5pdGVtLmNhdGVnb3J5LW5ldHdvcmt7cGFkZGluZzoxNHB4O2JvcmRlci1yYWRpdXM6MTRweDttYXJnaW46MTRweCAwfVxuLmluaXRpYWwuY2F0ZWdvcnktY29zdHtiYWNrZ3JvdW5kOiNmZmY4ZWV9XG4uY2F0ZWdvcnktbGVnZW5ke2Rpc3BsYXk6ZmxleDtmbGV4LXdyYXA6d3JhcDtnYXA6OHB4IDE4cHg7bWFyZ2luOjhweCAwIDEycHg7Y29sb3I6IzQzNWE3MDtmb250LXNpemU6MTJweDtmb250LXdlaWdodDo3MDB9XG4uY2F0ZWdvcnktbGVnZW5kIHNwYW57cGFkZGluZzozcHggMCAzcHggOHB4O2JvcmRlci1sZWZ0OjRweCBzb2xpZH1cbi5jYXRlZ29yeS1sZWdlbmQgLmtleS1tb2JpbGV7Ym9yZGVyLWNvbG9yOiM1ODk2ZGV9LmNhdGVnb3J5LWxlZ2VuZCAua2V5LW5ldHdvcmt7Ym9yZGVyLWNvbG9yOiMyMjlhNzl9LmNhdGVnb3J5LWxlZ2VuZCAua2V5LWNvc3R7Ym9yZGVyLWNvbG9yOiNkNzhkMmV9XG5AbWVkaWEgcHJpbnR7LmNhdGVnb3J5LW1vYmlsZSwuY2F0ZWdvcnktbmV0d29yaywuY2F0ZWdvcnktY29zdHstd2Via2l0LXByaW50LWNvbG9yLWFkanVzdDpleGFjdDtwcmludC1jb2xvci1hZGp1c3Q6ZXhhY3R9LmNhdGVnb3J5LWxlZ2VuZHtmb250LXNpemU6MTBweDttYXJnaW46NHB4IDB9fVxuXG48L3N0eWxlPiJdXX0=','base64'));
+          let html=fs.readFileSync('index.html','utf8');
+          if(crypto.createHash('sha256').update(html).digest('hex')!==patch.base)throw Error('Source changed; review required');
+          for(const [before,after] of patch.replacements){if(!html.includes(before))throw Error('Expected source missing');html=html.replace(before,after)}
+          new vm.Script(html.split('<script>')[1].split('</script>')[0]);
+          fs.writeFileSync('index.html',html);
+          NODE
+      - name: Verify existing quote calculations
+        run: node siteedit/billing-test.cjs
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git diff --cached --quiet || git commit -m 'Color mobile, network and initial cost section borders'
+          git push
+          gh api --method POST repos/${{ github.repository }}/pages/builds
