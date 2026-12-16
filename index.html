@@ -269,6 +269,54 @@ for(const d of DEVICES){d.family=familyOf(d.name);d.checked=d.checked||'2026-12-
 
 for(let b=0;b<6;b++)for(const name of REQUESTED_FAMILIES)if(!DEVICES.some(d=>d.b===b&&d.family===name))CATALOG_GAPS.push({b,name,status:b===0&&['Google Pixel 10','Samsung Galaxy A25'].includes(name)?'公式掲載あり・現在の価格要確認':'現在の公式販売一覧に価格掲載なし・取扱／在庫を要確認'});
 
+// Campaign audit: official public tables checked 2026-12-16.
+const CAMPAIGN_SOURCES=[
+ 'https://www.softbank.jp/iphone/price-comparison/',
+ 'https://ymobile-store.yahoo.co.jp/lineup/',
+ 'https://www.docomo.ne.jp/campaign_event/5g-welcome_wari/',
+ 'https://www.au.com/mobile/campaign/ols-otokuwari-2004/',
+ 'https://shop.uqmobile.jp/shop/pricelist/',
+ 'https://network.mobile.rakuten.co.jp/campaign/android-discount/'
+];
+function campaignData(id,fields){const d=DEVICES.find(x=>x.id===id);if(!d)throw Error('Missing device '+id);Object.assign(d,fields,{campaignChecked:'2026-12-16'})}
+// SoftBank: phase is BEFORE the separate 48-payment promotional reduction.
+for(const [id,cut] of Object.entries({dev3:[1264,460,0,460],dev4:[1375,460,0,0],dev5:[0,460,0,0],dev6:[0,460,0,0],dev7:[0,460,0,460],dev8:[0,460,0,0],dev9:[0,460,0,0],dev10:[0,460,0,0],dev11:[1375,0,460,0],dev12:[1375,0,460,0],dev13:[1375,0,460,0],dev52:[1375,0,460,0],dev14:[1297,0,460,0],dev53:[0,0,460,0],dev54:[0,0,460,0],dev15:[1375,0,460,0],dev16:[0,0,460,0]}))campaignData(id,{phaseCut:cut});
+for(const [id,phase] of Object.entries({dev15:[2205,2580,3950,5770],dev16:[3060,3060,4430,6260]}))campaignData(id,{phase,returnFee:22000});
+for(const id of ['dev11','dev13','dev59','dev60'])campaignData(id,{u18MonthlyCut:1374});
+// The 16/128 table's component amounts disagree with its gross total: keep blocked.
+campaignData('dev58',{programPending:true});
+// Current public product offer specifies MNP; do not extend it to other contracts.
+campaignData('dev0',{phaseByContract:{mnp:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/aquos-sense11/'});
+campaignData('dev75',{phaseByContract:{mnp:2990},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/motorola-signature/'});
+campaignData('dev82',{phaseByContract:{mnp:1},returnFee:22000,source:'https://www.softbank.jp/mobile/products/smartphone/xperia10m7/'});
+campaignData('dev84',{phaseByContract:{mnp:1},returnFee:11000,source:'https://www.softbank.jp/mobile/products/smartphone/aquos-sense10/'});
+// Docomo retailer/shop 5G WELCOME discounts. Separate from the return-program fee.
+for(const [id,amount] of Object.entries({dev27:44000,dev28:22000,dev30:44000,dev31:44000,dev61:44000,dev62:44000,dev63:32857,dev94:43857,dev95:43879,dev96:34232,dev99:43967,dev103:11000,dev106:21989,dev107:21989,dev108:21989}))campaignData(id,{docMnp:amount});
+campaignData('dev27',{docShopMnp:22000});
+for(const [id,amount] of Object.entries({dev30:44000,dev61:44000,dev62:0,dev63:10857,dev94:43857,dev103:11000,dev106:21989,dev107:21989,dev108:21989}))campaignData(id,{docNew:amount,docNewConditional:id!=='dev103'});
+campaignData('dev30',{docShopNew:33000});campaignData('dev94',{docShopNew:32857});
+campaignData('dev62',{docChange:11000});campaignData('dev103',{docChange:11000});
+campaignData('dev63',{docChange:11000,docChangeConditional:true,docShopChange:0});
+campaignData('dev94',{docChange:3300,docChangeConditional:true});
+// au: [MNP, new, UQ-to-au]. Payment-method dependent discounts kept separate.
+for(const [id,cut] of Object.entries({dev2:[22000,11000,22000],dev32:[44000,0,0],dev35:[39600,0,39600],dev36:[44000,0,44000],dev37:[44000,0,22000],dev38:[22000,0,22000],dev39:[22000,0,22000],dev113:[27500,27500,27500],dev114:[44000,33000,33000],dev115:[44000,11000,22000],dev116:[22000,0,22000],dev117:[22000,0,22000],dev118:[16500,16500,16500],dev119:[22000,11000,22000],dev120:[16500,16500,16500],dev121:[22000,0,22000],dev122:[22000,11000,22000],dev123:[22000,11000,22000],dev124:[22000,11000,22000],dev125:[22000,22000,22000],dev126:[22000,22000,22000],dev152:[22000,0,22000],dev153:[22000,22000,22000]}))campaignData(id,{auCuts:cut});
+campaignData('dev118',{auCash:17050});campaignData('dev120',{auCash:22000});
+for(const [id,newCut] of Object.entries({dev35:39600,dev36:44000,dev37:22000,dev38:22000,dev39:22000,dev114:44000,dev115:44000,dev117:22000,dev116:22000}))campaignData(id,{auU18New:newCut});
+// Contract-dependent residuals are NOT inferred from one purchase category.
+campaignData('dev35',{residualByContract:{mnp:131153,new:131153,port:131153,change:77000},returnFee:22000,programSource:'https://www.au.com/pr/apple-link/otoku_iphone_17/'});
+campaignData('dev36',{residualByContract:{mnp:88753,new:88753,change:48000},returnFee:22000,programSource:'https://www.au.com/pr/apple-link/otoku_iphone_17e/'});
+campaignData('dev113',{residualByContract:{port:67253},returnFee:22000,programSource:'https://www.au.com/mobile/campaign/uq-numbermigration-program/'});
+// UQ: cash discount differs from installments for A5 and A25.
+campaignData('dev131',{cashMnpDiscount:22000});campaignData('dev133',{cashMnpDiscount:12100});
+// Rakuten: preserve actual 1-24 installment schedules, not price/48 estimates.
+campaignData('dev45',{rakCampaignMonthly:1});campaignData('dev46',{rakCampaignMonthly:1390,rakNewCampaign:true});
+campaignData('dev64',{rakCampaignMonthly:999});campaignData('dev68',{rakCampaignMonthly:500});
+campaignData('dev65',{rakBaseMonthly:3873});
+for(const [id,amount] of Object.entries({dev43:5331,dev44:9021,dev64:3683,dev66:4829,dev67:5788,dev69:6408,dev70:8150,dev71:10533,dev45:2779}))campaignData(id,{rakBaseMonthly:amount});
+for(const id of ['dev139','dev146'])campaignData(id,{rakDiscount:22000});
+// Every catalog entry has an explicit audit disposition; absence never means a free return.
+for(const d of DEVICES){d.campaignSource=CAMPAIGN_SOURCES[d.b];d.campaignStatus=d.docMnp||d.auCuts||d.phaseCut||d.scheduleMnp||d.rakCampaignMonthly!==undefined||d.rakDiscount||d.mnpDiscount||d.phaseByContract?'公式の登録条件で自動判定':'追加の直接値引きは未登録（ポイント・下取りは別）';d.campaignChecked=d.campaignChecked||'2026-12-16'}
+
 const clone=o=>JSON.parse(JSON.stringify(o));
 const sum=(a,f=x=>x)=>a.reduce((s,x)=>s+f(x),0);
 const findPlan=id=>PLANS.find(p=>p.id===id);
@@ -276,7 +324,7 @@ const findNet=id=>NETS.find(p=>p.id===id)||NETS[0];
 const findDevice=id=>DEVICES.find(d=>d.id===id);
 const dateJP=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
 const ageSenior=l=>l.age==='60';
-function makeLine(user='父'){return {id:Math.random().toString(36).slice(2,10),user,age:'unknown',owner:'父',holder:'父',oldBrand:'unknown',oldPlan:'',oldCard:0,oldTalk:0,oldGroup:1,oldElectric:false,oldLong:0,oldBill:null,oldDevice:0,brand:-1,plan:'',card:0,talk:0,family:true,bundle:true,electric:false,long:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',contract:'mnp',method:'cash',devicePromo:false,cardRak:false,replacement:false,customPrice:null,customResidual:null,customFee:null,oldStep:0}}
+function makeLine(user='父'){return {id:Math.random().toString(36).slice(2,10),user,age:'unknown',owner:'父',holder:'父',oldBrand:'unknown',oldPlan:'',oldCard:0,oldTalk:0,oldGroup:1,oldElectric:false,oldLong:0,oldBill:null,oldDevice:0,brand:-1,plan:'',card:0,talk:0,family:true,bundle:true,electric:false,long:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',contract:'mnp',method:'cash',devicePromo:true,cardRak:false,replacement:false,customPrice:null,customResidual:null,customFee:null,oldStep:0}}
 function makeQuote(name='見積もり 1'){return {name,lines:[makeLine()],active:0,netInclude:false,netOld:'none',netNew:'none',oldNetOptions:false,newNetOptions:false,oldNetCard:0,newNetCard:0,oldNetPrice:0,newNetPrice:0,netKeep:false,netRouter:false,netMesh:false,netCampaign:false,netFee:0,fee:4950,date:dateJP(),extra:[0,0,0,0,0,0],offers:[],view:false,month:2}}
 function billDate(q,month){let [y,m]=q.date.split('-').map(Number);return new Date(Date.UTC(y,m-1+month-1,1)).toISOString().slice(0,10)}
 function networkAmount(q,old=false,month=2){let n=findNet(old?q.netOld:q.netKeep?q.netOld:q.netNew),options=old?q.oldNetOptions:q.netKeep?q.oldNetOptions:q.newNetOptions,card=old?q.oldNetCard:q.netKeep?q.oldNetCard:q.newNetCard,rows=[];
@@ -315,33 +363,80 @@ if(!old&&l.child&&q.lines.some(a=>isChild(a,4))&&month>=2&&month<=13)off('UQ親�
 let total=sum(rows,r=>r[1]);if(total<0)rows.push(['割引上限調整',-total]);
 return {rows,total:Math.max(0,total),base:p.price,extras:sum(rows.filter(r=>r[1]>0).slice(1),r=>r[1]),discount:-sum(rows.filter(r=>r[1]<0),r=>r[1])};
 }
-function deviceTerms(q,l){let d=findDevice(l.device);if(!d&&l.device!=='custom')return {monthly:0,upfront:0,rows:[],valid:true,stop:0};
-if(!d){if(l.customPrice===null)return {monthly:0,upfront:0,rows:[],valid:false,warning:'公式で確認した機種価格を入力してください。'};d={name:'個別の端末',b:l.brand,price:l.customPrice,residual:l.customResidual,returnFee:l.customFee,source:SOURCES[['sb','ym','doc','au','uq','rak'][l.brand]]}}
-let p=findPlan(l.plan),mnp=l.contract==='mnp',promo=l.devicePromo&&mnp,price=d.price,discount=0,method=l.method,rows=[['機種代金（割引前）',price]],count=method==='program'?(l.brand===2||l.brand===3||l.brand===4?23:24):+method||0,waived=0,returnFee=0,first=0,regular=0,valid=true,warning='',schedule;
-if(method==='program'&&d.noProgram)return {monthly:0,upfront:0,rows,valid:false,warning:'この機種の返却プログラムは対象外、または公式条件の確認が必要です。通常購入を選択してください。'};
-if(d.phaseByContract&&method==='48'&&d.phaseByContract[l.contract]!==undefined)schedule={first:d.phaseByContract[l.contract],last:(price-d.phaseByContract[l.contract]*24)/24,total:price};
-if(d.b!==l.brand)return {monthly:0,upfront:0,rows:[],valid:false,warning:'端末のキャリアを選び直してください。'};
-let ymOffer=promo&&d.onlyML&&['ym-m','ym-l'].includes(l.plan)&&Number.isInteger(l.oldBrand)&&![0,1].includes(l.oldBrand);
-if(l.brand===1&&d.scheduleMnp){if(method==='program'||method==='48'){if(ymOffer){schedule=d.scheduleMnp;discount=price-schedule.total}else if(l.contract==='change'&&d.scheduleChange){schedule=d.scheduleChange}else if(method==='program'){valid=false;warning='この契約種別の公式分割内訳は未登録です。個別料金入力で確認額を設定できます。'}}else if(method==='cash'&&ymOffer&&d.cashMnp!==undefined)discount=price-d.cashMnp;
-}else if(l.brand===1&&method==='cash'&&ymOffer&&d.cashMnp!==undefined)discount=price-d.cashMnp;
-if(promo&&d.mnpDiscount&&((l.brand===4&&l.data&&l.oldBrand!==3)||(l.brand===3&&['au-value','au-max'].includes(l.plan))))discount=d.mnpDiscount;
-discount=Math.max(0,Math.min(price,discount));let paid=price-discount;
-if(discount)rows.push(['対象の端末購入キャンペーン',-discount]);
-if(method==='program'){
-if(d.phaseByContract){let pay=d.phaseByContract[l.contract];if(pay===undefined){valid=false;warning='この購入種別の公式分割・残価条件は未確認です。個別入力で確認済み価格を設定してください。'}else{regular=first=pay;waived=paid-pay*24;returnFee=d.returnFee||0}}else if(d.phase){regular=d.phase[['mnp','new','port','change'].indexOf(l.contract)]||d.phase[3];first=regular;waived=paid-regular*24;returnFee=d.returnFee||0;
-}else if(schedule){first=regular=schedule.first;waived=schedule.last*24;returnFee=0;
-}else if(d.residual!==undefined&&d.residual!==null){waived=l.contract==='change'&&d.changeResidual!==undefined?d.changeResidual:d.residual;let pre=paid-waived;if(pre<0){valid=false;warning='残価と購入割引の組み合わせを確認してください。'}regular=Math.floor(Math.max(0,pre)/23);first=Math.max(0,pre)-regular*22;if(d.returnFee===null){valid=false;warning='この機種の特典利用料が未確認です。公式で確認後「個別料金入力」で設定してください。'}else returnFee=l.contract==='change'&&d.changeFee!==undefined?d.changeFee:d.returnFee||0;
-}else if(d.rak48){if(!l.cardRak){valid=false;warning='買い替え超トクプログラムは楽天カードの48回払いを確認してください。'}regular=Math.floor(paid/48);first=regular;waived=paid-regular*24;if(d.rakCampaignMonthly!==undefined){if(promo){first=regular=d.rakCampaignMonthly;waived=paid-first*24}else{valid=false;warning='この機種はMNP特価の公式分割条件のみ登録しています。その他の契約は通常分割または個別入力を選択してください。'}}else if(promo&&d.rakMnp){first=regular=1;waived=paid-24}returnFee=3300;
-}else{valid=false;warning='この機種の公式残価・返却条件は未登録です。一括・通常分割または確認済みの個別料金をご利用ください。'}
-if(l.replacement&&[0,2,3].includes(l.brand))returnFee=0;
-rows.push(['返却・査定で支払い不要となる残額',-Math.max(0,waived),'ドコモは23カ月目、その他は25カ月目の返却を想定']);rows.push(['返却時の特典利用料・手数料',returnFee]);
-rows.push(['返却した場合の端末支払総額',Math.max(0,paid-waived)+returnFee]);
-}else if(method!=='cash'){if(method==='48'&&d.phase){regular=d.phase[['mnp','new','port','change'].indexOf(l.contract)]||d.phase[3];first=regular;schedule={first:regular,last:(paid-regular*24)/24,total:paid}}
-else if(schedule){first=regular=schedule.first}else{regular=Math.floor(paid/count);first=paid-regular*(count-1)}}
-rows.push(['初回の端末支払い',method==='cash'?paid:first]);if(method!=='cash')rows.push(['通常回の端末支払い',regular,'通信料金と別に、翌月から計上する想定']);
-return {name:d.name,source:d.source,program:method==='program',monthly:method==='cash'?0:regular,first,regular,upfront:method==='cash'?paid:0,price,discount,paid,waived:Math.max(0,waived),returnFee,count,rows,valid,warning,stop:method==='cash'?0:method==='program'?count+2:count+2,schedule,method};
+function purchaseCampaign(q,l,d){
+ const enabled=l.devicePromo!==false,method=l.method,mnp=l.contract==='mnp',brand=l.brand,rows=[],result={discount:0,monthlyCut:0,source:d.campaignSource,reason:'この条件で登録済みの追加値引きはありません。'};
+ if(!enabled){result.reason='購入キャンペーンを適用しない設定です。';return result}
+ if(brand===2){
+  const shop=l.deviceChannel==='docshop';let amount=0;
+  if(mnp&&l.oldBrand!==2)amount=shop&&d.docShopMnp!==undefined?d.docShopMnp:d.docMnp||0;
+  if(l.contract==='new'&&(!d.docNewConditional||l.docNewEligible))amount=shop&&d.docShopNew!==undefined?d.docShopNew:d.docNew||0;
+  if(l.contract==='change'&&l.docChangeEligible&&(!d.docChangeConditional||l.docSpecialEligible))amount=shop&&d.docShopChange!==undefined?d.docShopChange:d.docChange||0;
+  result.discount=amount;result.label='5G WELCOME割（'+(shop?'ドコモショップ':'量販・一般販売店')+'）';
+  result.reason='店頭の公式割引表で判定。過去1年の適用歴、対象手続き・プラン・年齢を確認してください。店頭本体価格は店舗で確認。';
+ }else if(brand===0&&d.phase){
+  if(mnp&&[0,1].includes(l.oldBrand)){result.reason='SoftBank内の機種変更やY!mobileからの番号移行にはMNP割を適用しません。購入種別を選び直してください。';return result}
+  const idx=['mnp','new','port','change'].indexOf(l.contract);
+  if(['48','program'].includes(method)){result.monthlyCut=d.phaseCut?.[idx]||0;if(l.contract==='new'&&l.age==='5-18'&&d.u18MonthlyCut)result.monthlyCut=Math.max(result.monthlyCut,d.u18MonthlyCut);result.discount=result.monthlyCut*24;result.label=l.contract==='new'?'U18オンラインショップ割':'オンラインショップ割';result.reason='48回払いの1～24回目に反映。店頭受取は対象外。新規のU18割は使用者5～18歳の条件。'}
+  else result.reason='掲載の48回払い向け割引は一括・24回払いへ流用しません。購入方法別の割引は個別確認。';
+ }else if(brand===3&&d.auCuts&&['au-value','au-max'].includes(l.plan)){
+  let idx=['mnp','new','port'].indexOf(l.contract);
+  if(idx>=0&&(l.contract!=='mnp'||![3,4].includes(l.oldBrand))&&(l.contract!=='port'||l.oldBrand===4)){
+   result.discount=d.auCuts[idx];if(l.contract==='new'&&l.age==='5-18'&&d.auU18New!==undefined)result.discount=d.auU18New;
+   if(method==='cash'&&d.auCash!==undefined)result.discount=d.auCash;
+  }result.label='au購入割引';result.reason='対象プラン・購入経路を確認。UQからは「番号移行」を選択。povo1.0・法人は対象外。';
+ }else if(brand===4&&mnp&&l.oldBrand!==3&&l.oldBrand!==4&&l.data&&['uq-small','uq-large','uq-value'].includes(l.plan)){
+  result.discount=method==='cash'&&d.cashMnpDiscount!==undefined?d.cashMnpDiscount:d.mnpDiscount||0;
+  result.label='UQ購入割引';result.reason='au・povo以外からMNP＋対象プラン＋増量オプションⅡが条件。';
+ }else if(brand===5&&mnp&&l.oldBrand!==5&&d.rakDiscount){result.discount=d.rakDiscount;result.label='Android対象製品限定 特価キャンペーン';result.reason='対象プランと端末の同時購入・おひとり様1回などの適用条件を確認。'}
+ result.discount=Math.max(0,Math.min(d.price,result.discount));return result;
 }
-function deviceMonthly(a,month=2){if(a.method==='cash'||!a.method)return 0;let k=month-1;if(k<1)return 0;if(a.program)return k>a.count?0:k===1?a.first:a.regular;if(a.schedule&&k>24&&k<=48)return a.schedule.last;return k>a.count?0:k===1?a.first:a.regular}
+function deviceTerms(q,l){
+ let d=findDevice(l.device);if(!d&&l.device!=='custom')return {monthly:0,upfront:0,rows:[],valid:true,stop:0};
+ if(!d){if(l.customPrice===null)return {monthly:0,upfront:0,rows:[],valid:false,warning:'公式で確認した機種価格を入力してください。'};d={name:'個別の端末',b:l.brand,price:l.customPrice,residual:l.customResidual,returnFee:l.customFee,source:SOURCES[['sb','ym','doc','au','uq','rak'][l.brand]]}}
+ let method=l.method,price=d.price,rows=[['機種代金（割引前）',price]],count=method==='program'?([2,3,4].includes(l.brand)?23:24):+method||0,waived=0,returnFee=0,first=0,regular=0,valid=true,warning='',schedule,grossReturnFee=0,feeWaiver=0;
+ const enabled=l.devicePromo!==false,mnp=l.contract==='mnp'&&l.oldBrand!==l.brand,promo=enabled&&mnp,campaign=purchaseCampaign(q,l,d);let discount=campaign.discount;
+ if(d.b!==l.brand)return {monthly:0,upfront:0,rows:[],valid:false,warning:'端末のキャリアを選び直してください。'};
+ const ymOffer=promo&&d.onlyML&&['ym-m','ym-l'].includes(l.plan)&&Number.isInteger(l.oldBrand)&&![0,1].includes(l.oldBrand);
+ if(l.brand===1&&d.scheduleMnp){if(method==='program'||method==='48'){if(ymOffer){schedule=d.scheduleMnp;discount=price-schedule.total}else if(l.contract==='change'&&d.scheduleChange)schedule=d.scheduleChange;else if(method==='program'){valid=false;warning='この購入区分・プラン・元キャリアの返却条件は未登録です。'}}else if(method==='cash'&&ymOffer&&d.cashMnp!==undefined)discount=price-d.cashMnp}
+ else if(l.brand===1&&method==='cash'&&ymOffer&&d.cashMnp!==undefined)discount=price-d.cashMnp;
+ discount=Math.max(0,Math.min(price,discount));const paid=price-discount;
+ if(discount)rows.push([campaign.label||'対象の端末購入キャンペーン',-discount,'返却時の残価免除とは別の購入割引']);
+ function fail(message){valid=false;warning=message}
+ if(method==='program'){
+  if(d.noProgram||d.programPending)fail('この機種の返却条件は対象外、または公式額の再確認が必要です。通常購入か確認済みの個別入力を選択してください。');
+  else if(d.phaseByContract){const pay=d.phaseByContract[l.contract];if(pay===undefined||!enabled||l.contract==='mnp'&&(!mnp||l.brand===0&&l.oldBrand===1))fail('この購入区分・キャンペーン条件の返却支払額は未確認です。');else{first=regular=pay;waived=paid-pay*24;grossReturnFee=d.returnFee||0}}
+  else if(d.phase){const pay=d.phase[['mnp','new','port','change'].indexOf(l.contract)];if(pay===undefined)fail('購入区分の支払額が未登録です。');else{regular=first=pay-campaign.monthlyCut;waived=price-pay*24;grossReturnFee=d.returnFee===undefined?null:d.returnFee}}
+  else if(schedule){first=regular=schedule.first;waived=schedule.last*24;grossReturnFee=d.returnFee||0}
+  else if(d.residualByContract||d.residual!==undefined&&d.residual!==null){
+   const change=l.contract==='change'||l.brand===2&&l.contract==='port';waived=d.residualByContract?d.residualByContract[l.contract]:change&&d.changeResidual!==undefined?d.changeResidual:d.residual;
+   if(waived===undefined)fail('この購入区分の公式残価は未確認です。');
+   else{const pre=paid-waived;if(pre<0)fail('残価と購入割引の組み合わせが未確認です。');regular=Math.floor(Math.max(0,pre)/23);first=Math.max(0,pre)-regular*22;grossReturnFee=change&&d.changeFee!==undefined?d.changeFee:d.returnFee;if(grossReturnFee===null||grossReturnFee===undefined)fail('返却時の特典利用料が未確認です。')}
+  }else if(d.rak48){
+   if(!l.cardRak)fail('楽天カードで48回払いの条件を確認してください。');
+   if(d.rakCampaignMonthly!==undefined&&enabled&&(mnp||l.contract==='new'&&d.rakNewCampaign)){first=regular=d.rakCampaignMonthly}
+   else if(d.rakBaseMonthly!==undefined){first=regular=d.rakBaseMonthly}
+   else if(d.rakCampaignMonthly!==undefined)fail('この購入区分の通常返却支払額は未確認です。');
+   else{regular=Math.floor(paid/48);first=regular}
+   waived=paid-first*24;grossReturnFee=3300;
+  }else fail('公式の残価・返却手数料が未登録です。確認済みの個別料金をご利用ください。');
+  if(!Number.isFinite(waived)){waived=0;first=regular=0}
+  if(grossReturnFee===null||grossReturnFee===undefined)grossReturnFee=0;
+  feeWaiver=l.replacement&&[0,2,3,4].includes(l.brand)?grossReturnFee:0;returnFee=grossReturnFee-feeWaiver;
+  rows.push(['返却・査定で支払い不要となる残額',-Math.max(0,waived),l.brand===2?'23カ月目に返却・査定を完了する想定':'25カ月目の返却を想定']);
+  rows.push(['返却時の特典利用料・手数料',grossReturnFee]);if(feeWaiver)rows.push(['返却時の買い替え特典（条件確認済み）',-feeWaiver,'返却だけでは適用されません。対象機種の購入など所定条件が必要']);
+  rows.push(['返却した場合の端末支払総額',Math.max(0,paid-waived)+returnFee]);
+ }else if(method!=='cash'){
+  if(method==='48'&&d.phase){const raw=d.phase[['mnp','new','port','change'].indexOf(l.contract)];regular=first=raw-campaign.monthlyCut;schedule={first:regular,last:(price-raw*24)/24,total:paid}}
+  else if(method==='48'&&d.phaseByContract&&enabled&&d.phaseByContract[l.contract]!==undefined){first=regular=d.phaseByContract[l.contract];schedule={first:regular,last:(paid-first*24)/24,total:paid}}
+  else if(method==='48'&&d.rak48&&enabled&&(mnp||l.contract==='new'&&d.rakNewCampaign)&&d.rakCampaignMonthly!==undefined){if(!l.cardRak)fail('楽天カードで48回払いの条件を確認してください。');first=regular=d.rakCampaignMonthly;let last=Math.floor((paid-first*24)/24);schedule={first:regular,last,total:paid,lastPayment:paid-first*24-last*23}}
+  else if(schedule){first=regular=schedule.first}else{regular=Math.floor(paid/count);first=paid-regular*(count-1)}
+ }
+ if(first<0||regular<0||waived<0)fail('支払額と割引条件の整合性を確認してください。');
+ rows.push(['初回の端末支払い',method==='cash'?paid:first]);if(method!=='cash')rows.push(['通常回の端末支払い',regular,'通信料金と別に、翌月から計上する想定']);
+ return {name:d.name,source:d.source,program:method==='program',monthly:method==='cash'?0:regular,first,regular,upfront:method==='cash'?paid:0,price,discount,paid,waived:Math.max(0,waived),returnFee,grossReturnFee,feeWaiver,returnTotal:Math.max(0,paid-waived)+returnFee,count,rows,valid,warning,stop:method==='cash'?0:count+2,schedule,method,campaign};
+}
+
+function deviceMonthly(a,month=2){if(a.method==='cash'||!a.method)return 0;let k=month-1;if(k<1)return 0;if(a.program)return k>a.count?0:k===1?a.first:a.regular;if(a.schedule&&k===48&&a.schedule.lastPayment!==undefined)return a.schedule.lastPayment;if(a.schedule&&k>24&&k<=48)return a.schedule.last;return k>a.count?0:k===1?a.first:a.regular}
 function compute(q,month=2){let netOld=networkAmount(q,true,1),netNew=networkAmount(q,false,month),oldNet=q.netInclude?netOld.total:0,fixed=q.netInclude?netNew.total:0;
 let items=q.lines.filter(l=>findPlan(l.plan)).map(l=>{let x=lineRows(q,l,month),dev=deviceTerms(q,l);return {...x,l,dev,deviceMonthly:deviceMonthly(dev,month),total:x.total+deviceMonthly(dev,month)}});
 let base=sum(items,a=>a.base),extras=sum(items,a=>a.extras),discount=sum(items,a=>a.discount),mobile=sum(items,a=>a.total-a.deviceMonthly),devices=sum(items,a=>a.deviceMonthly);
@@ -367,13 +462,13 @@ const note=s=>'<div class="note">'+s+'</div>',box=(title,h)=>'<section class="bo
 const link=(url,s='公式の料金・条件')=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+s+' ↗</a>';
 const optionsPlans=b=>[['','プランを選択'],...PLANS.filter(p=>p.b===+b).map(p=>[p.id,p.name+'　'+p.gb+'　基本料 '+yen(p.price)])];
 const cards=b=>b<=1?[[0,'指定なし'],[1,'PayPayカード'],[2,'PayPayカード ゴールド']]:b===2?[[0,'指定なし'],[1,'dカード'],[2,'dカード GOLD／GOLD U／PLATINUM']]:[[0,'指定なし'],[1,'au PAY カード'],[2,'au PAY ゴールドカード']];
-function setLine(key,value){let l=L();l[key]=value;if(key==='brand'){Object.assign(l,{plan:'',talk:0,card:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',deviceMaker:'',method:'cash',devicePromo:false,replacement:false})}
-if(key==='plan'){l.talk=0;l.child=l.cardBoost=l.data=false;l.parent='';l.devicePromo=false}
+function setLine(key,value){let l=L();l[key]=value;if(key==='brand'){Object.assign(l,{plan:'',talk:0,card:0,data:false,child:false,cardBoost:false,feature:false,parent:'',device:'',deviceMaker:'',method:'cash',devicePromo:true,replacement:false})}
+if(key==='plan'){l.talk=0;l.child=l.cardBoost=l.data=false;l.parent='';l.devicePromo=true}
 if(key==='oldBrand'){l.oldPlan='';l.oldCard=l.oldTalk=0;l.oldBill=null;l.oldGroup=1;l.oldElectric=false;l.oldLong=0;l.oldStep=0}
 if(key==='oldPlan'){l.oldTalk=l.oldCard=l.oldLong=0;l.oldBill=null;l.oldElectric=false}
-if(key==='device'){l.method='cash';l.devicePromo=l.replacement=l.cardRak=false}
-if(key==='contract'){l.devicePromo=false;l.replacement=false}
-if(key==='method'){l.devicePromo=l.replacement=false}
+if(key==='device'){l.method='cash';l.devicePromo=true;l.replacement=l.cardRak=false;l.docNewEligible=l.docChangeEligible=l.docSpecialEligible=false}
+if(key==='contract'){l.devicePromo=true;l.replacement=false;l.docNewEligible=l.docChangeEligible=l.docSpecialEligible=false}
+if(key==='method'){l.replacement=false}
 render()}
 function setQ(key,value){Q()[key]=value;render()}
 function switchQ(i){storeState.index=i;render(true)}
@@ -403,7 +498,7 @@ if(p.kind==='debut'){h+=cb('対象ケータイからスマホへの変更',l.fea
 if(l.brand===5)h+=cb('累計5回線目以降の契約手数料を計上',l.rakFee,"setLine('rakFee',this.checked)");
 let item=x.items.find(a=>a.l.id===l.id);h+='<div class="linebill">'+row('割引前の基本料・オプション計',item.base+item.extras)+item.rows.filter(r=>r[1]<0).map(r=>row(...r)).join('')+row('割引後の通信月額',item.total-item.deviceMonthly,'',true)+'</div>';
 return box('02　変更後の契約',h)}
-function deviceMakerChange(value){let l=L();l.deviceMaker=value;l.device='';l.method='cash';l.devicePromo=l.replacement=l.cardRak=false;render()}
+function deviceMakerChange(value){let l=L();l.deviceMaker=value;l.device='';l.method='cash';l.devicePromo=true;l.replacement=l.cardRak=false;render()}
 function devicePicker(l){let all=DEVICES.filter(d=>d.b===l.brand),makers=[...new Set(all.map(d=>d.maker))].sort((a,b)=>a.localeCompare(b,'en')),maker=l.deviceMaker||'';if(!makers.includes(maker))maker='';
 let h=sel('端末メーカー',[['','すべてのメーカー'],...makers.map(m=>[m,m])],maker,'deviceMakerChange(this.value)');
 h+='<label>端末<select onchange="setLine(\'device\',this.value)"><option value="" '+(!l.device?'selected':'')+'>購入しない・今の端末を使用</option>';
@@ -412,20 +507,21 @@ let gaps=CATALOG_GAPS.filter(g=>g.b===l.brand);if(!maker&&gaps.length)h+='<optgr
 h+='<option value="custom" '+(l.device==='custom'?'selected':'')+'>その他の機種・公式価格を個別入力</option></select></label>';
 return h+'<small class="term">通常価格（税込）から選びます。対象の購入割引は条件確認後、内訳で差し引きます。</small>'}
 function catalogStatusUI(l){let gaps=CATALOG_GAPS.filter(g=>g.b===l.brand);return '<details class="catalog-status"><summary>指定シリーズの取扱確認・公式資料</summary><p>確認日：2026年12月15日。キャリアで取り扱う機種・容量は異なります。在庫・店頭価格は別途確認してください。</p>'+gaps.map(g=>'<p><b>'+esc(g.name)+'</b><br>'+esc(g.status)+'</p>').join('')+link(CATALOG_SOURCES[l.brand],'このキャリアの公式販売一覧')+'<p>返却プログラムは登録した契約条件のみ試算。残価・利用料が未確認の条件は確定額として表示しません。</p></details>'}
-function knownProgram(l){let d=findDevice(l.device);if(l.device==='custom')return true;if(!d||d.noProgram)return false;if(d.phaseByContract)return d.phaseByContract[l.contract]!==undefined;if(d.rakCampaignMonthly!==undefined)return l.contract==='mnp'&&l.devicePromo;if(d.rak48||d.phase||d.residual!==undefined)return true;if(d.scheduleMnp)return l.contract==='change'?!!d.scheduleChange:l.contract==='mnp';return false}
-
+function knownProgram(l){const d=findDevice(l.device);if(l.device==='custom')return true;if(!d||d.noProgram||d.programPending)return false;if(d.residualByContract)return d.residualByContract[l.contract]!==undefined;if(d.phaseByContract)return l.devicePromo!==false&&d.phaseByContract[l.contract]!==undefined;if(d.rakCampaignMonthly!==undefined)return d.rakBaseMonthly!==undefined||l.devicePromo!==false&&(l.contract==='mnp'||l.contract==='new'&&d.rakNewCampaign);if(d.rak48||d.phase||d.residual!==undefined)return true;if(d.scheduleMnp)return l.contract==='change'?!!d.scheduleChange:l.contract==='mnp';return false}
 function deviceUI(q,l){if(l.brand<0||!findPlan(l.plan))return '';let d=findDevice(l.device),a=deviceTerms(q,l);let h=grid(sel('端末の購入種別',[['mnp','他社から乗り換え（MNP）'],['new','新規番号'],['port','同一グループから番号移行'],['change','機種変更']],l.contract,"setLine('contract',this.value)")+devicePicker(l));
 h+=catalogStatusUI(l);if(!l.device)return box('03　端末の買い方',h);
 let methods=[['cash','一括払い'],['24','通常の24回払い'],...([2,3,4].includes(l.brand)?[['36','通常の36回払い']]:[]),...([0,1,5].includes(l.brand)?[['48','通常の48回払い']]:[]),['program',PROGRAMS[l.brand]+'・'+(l.brand===2?'23':'25')+'カ月目返却'+(knownProgram(l)?'':'（条件未確認・個別入力へ）'),!knownProgram(l)]];
 h+=sel('端末の支払い方法',methods,l.method,"setLine('method',this.value)");
 if(l.device==='custom')h+=note('公式の機種価格・残価・利用料を確認して入力できます。')+num('確認済みの端末価格',l.customPrice,"setLine('customPrice',this.value===''?null:+this.value)")+(l.method==='program'?num('確認済みの最終回残価',l.customResidual,"setLine('customResidual',this.value===''?null:+this.value)")+num('確認済みの返却時特典利用料',l.customFee,"setLine('customFee',this.value===''?null:+this.value)"):'');
-h+=cb('掲載のオンライン購入キャンペーンの条件を確認',l.devicePromo,"setLine('devicePromo',this.checked)");
+h+=cb('購入キャンペーンを適用（購入経路・初回等の条件を満たす）',l.devicePromo!==false,"setLine('devicePromo',this.checked)");
+if(l.brand===2){h+=sel('ドコモの端末購入窓口',[['retail','量販・一般販売店'],['docshop','ドコモショップ']],l.deviceChannel||'retail',"setLine('deviceChannel',this.value)");if(l.contract==='new'&&d?.docNewConditional)h+=cb('新規の対象年齢・指定プラン等の条件を確認',l.docNewEligible,"setLine('docNewEligible',this.checked)")+note(d.id==='dev61'?'iPhone 17の新規割引はU15条件です。5～18歳の区分だけでは判定しません。':'U22かつ対象プラン／スマホデビューU15等の機種別条件を公式ページで確認してください。');if(l.contract==='change'&&d?.docChange)h+=cb('直近購入機種を12カ月以上利用など機種変更条件を確認',l.docChangeEligible,"setLine('docChangeEligible',this.checked)")+(d.docChangeConditional?cb('機種別の対象年齢・指定プラン等も確認',l.docSpecialEligible,"setLine('docSpecialEligible',this.checked)"):'');}
+if(d){h+=note(a.campaign?.reason||d.campaignStatus)+link(d.campaignSource,'購入キャンペーンの公式条件');if(l.brand===5)h+=note('ポイント還元・下取りは端末の請求額と別です。支払総額から自動では差し引きません。');}
 if(l.brand===4&&d?.mnpDiscount)h+=note('MNP割はau・povo以外からの乗り換え、対象プラン＋増量オプションⅡが条件です。');
 if(l.brand===1)h+=note('掲載MNP特価はシンプル3 M/L、SB・LINEMO等の番号移行を除く条件です。機種変更は通常価格を基本とし、特価は公式確認後に設定します。');
-if(l.method==='program'){if(l.brand===5)h+=cb('楽天カードで48回払い',l.cardRak,"setLine('cardRak',this.checked)");if([0,2,3].includes(l.brand))h+=cb('返却時に対象機種へ買い替える特典の条件を確認',l.replacement,"setLine('replacement',this.checked)");h+=note('返却・査定を完了する条件で試算します。傷や故障による追加負担、補償サービス料は別途です。')}
+if(l.brand===5&&['program','48'].includes(l.method))h+=cb('楽天カードで48回払い',l.cardRak,"setLine('cardRak',this.checked)");if(l.method==='program'){if([0,2,3].includes(l.brand))h+=cb('返却時に対象機種も購入する（利用料免除の条件を満たす）',l.replacement,"setLine('replacement',this.checked)");h+=note('返却・査定を完了する条件で試算します。傷や故障による追加負担、補償サービス料は別途です。')}
 h+=a.rows.map(r=>row(...r)).join('');if(!a.valid)h+='<p class="error">'+esc(a.warning)+'</p>';
-if(a.program&&a.valid)h+=row('通常購入の支払いから軽減される額',Math.max(0,a.waived-a.returnFee),'購入値引きと返却時の残額免除は別々に表示');
-if(d?.note)h+=note(esc(d.note));if(d?.source)h+=link(d.source,'この機種の公式価格');h+='<small class="term">2026年12月15日確認。通常分割の端数は初回に加算する概算。各店舗・容量・購入日で価格は異なります。</small>'+(l.method==='program'?link(PROGRAM_LINKS[l.brand],'購入プログラムの公式条件'):'');
+if(a.program&&a.valid)h+=row('通常購入の支払いから軽減される額',Math.max(0,a.discount+a.waived-a.returnFee),'購入割引＋残額免除−返却時の実負担手数料');
+if(d?.note)h+=note(esc(d.note));if(d?.source)h+=link(d.source,'この機種の公式価格');h+='<small class="term">キャンペーン条件は2026年12月16日確認。通常分割の端数は初回に加算する概算。各店舗・容量・購入日で価格は異なります。</small>'+(l.method==='program'?link(PROGRAM_LINKS[l.brand],'購入プログラムの公式条件'):'');
 return box('03　端末の買い方',h)}
 function netSet(key,value){let q=Q();q[key]=value;if(key==='netOld')q.oldNetOptions=false;if(key==='netNew')q.newNetOptions=false;render()}
 function netProvider(side,provider){let q=Q(),key=side==='old'?'netOld':'netNew';q[key]=(NETS.find(n=>n.provider===provider&&!n.legacy)||NETS[0]).id;q[side==='old'?'oldNetOptions':'newNetOptions']=false;render()}

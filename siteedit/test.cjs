@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const src=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0];
+const src=fs.readFileSync(fs.existsSync('index.html')?'index.html':'siteedit/campaign-index.html','utf8').split('<script>')[1].split('</script>')[0];
 const ctx=vm.createContext({console,Intl,Date,Math});vm.runInContext(src,ctx);let checks=0;
 const run=s=>vm.runInContext(s,ctx);const eq=(a,b,label)=>{assert.equal(a,b,label);checks++};const ok=(v,s)=>{assert(v,s);checks++};
 run(`var q=makeQuote(),l=q.lines[0];l.oldBrand='new';q.date='2026-12-15';`);
-function setup(id,age='unknown'){run(`q=makeQuote();q.date='2026-12-15';l=q.lines[0];l.oldBrand='new';l.plan='${id}';l.brand=findPlan(l.plan).b;l.age='${age}';`)}
+function setup(id,age='unknown'){run(`q=makeQuote();q.date='2026-12-15';l=q.lines[0];l.oldBrand='new';l.plan='${id}';l.brand=findPlan(l.plan).b;l.age='${age}';l.devicePromo=false;`)}
 setup('d-mini6','60');run('l.talk=2');eq(run('compute(q).total'),4268,'docomo senior full talk is 990, not 1980');eq(run('compute(q).discount'),990,'senior discount aggregates');
 run('l.age="19-59"');eq(run('compute(q).total'),5258,'senior is removed when age changes');
 setup('ym-l','60');run('l.talk=2');eq(run('compute(q).total'),5478,'YM L senior full talk zero');
