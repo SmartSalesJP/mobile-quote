@@ -1,0 +1,32 @@
+name: Add PDF handoff sheet
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/handoff-sheet.yml]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply handoff export
+        run: |
+          node <<'NODE'
+          const fs=require('fs'),z=require('zlib'),c=require('crypto'),vm=require('vm');let p=JSON.parse(z.gunzipSync(Buffer.from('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','base64'))),h=fs.readFileSync('index.html','utf8');if(c.createHash('sha256').update(h).digest('hex')!==p.base)throw Error('Source changed');for(const[a,b]of p.pairs){if(!h.includes(a))throw Error('Missing source');h=h.replace(a,b)}new vm.Script(h.split('<script>')[1].split('</script>')[0]);fs.writeFileSync('index.html',h);
+          NODE
+          node siteedit/test.cjs
+          node siteedit/campaign-test.cjs
+          node siteedit/billing-test.cjs
+          node siteedit/comparison-test.cjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Export all contract settings as printable handoff checklist'
+          git push
+          gh api --method POST repos/${{ github.repository }}/pages/builds
