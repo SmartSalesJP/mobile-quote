@@ -1,0 +1,26 @@
+name: Preserve payment periods in handoff
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/handoff-periods.yml]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node <<'NODE'
+          const fs=require('fs'),vm=require('vm');let h=fs.readFileSync('index.html','utf8');const a="host.querySelectorAll('label,.row,.note')",b="host.querySelectorAll('label,.row,.note,h4')",c="if(el.matches('label')){let copy",d="if(el.matches('h4')){out+='<tr><th colspan=2>'+esc(el.textContent)+'</th></tr>';continue}if(el.matches('label')){let copy";if(!h.includes(a)||!h.includes(c))throw Error('Unexpected source');h=h.replace(a,b).replace(c,d);new vm.Script(h.split('<script>')[1].split('</script>')[0]);fs.writeFileSync('index.html',h);
+          NODE
+          node siteedit/billing-test.cjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m 'Keep installment period headings in handoff PDF'
+          git push
+          gh api --method POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}
