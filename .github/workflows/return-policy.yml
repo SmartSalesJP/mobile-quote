@@ -1,0 +1,40 @@
+name: Fix returned device payments
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/return-policy.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and verify returned device policy
+        run: |
+          node <<'NODE'
+          const fs=require('fs'),z=require('zlib'),crypto=require('crypto');
+          const p=JSON.parse(z.gunzipSync(Buffer.from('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','base64')));
+          let h=fs.readFileSync('index.html','utf8');
+          if(crypto.createHash('sha256').update(h).digest('hex')!==p.base)throw Error('Source changed');
+          for(const [a,b]of p.replacements){if(!h.includes(a))throw Error('Missing source');h=h.replace(a,b)}
+          fs.writeFileSync('index.html',h);fs.writeFileSync('siteedit/return-policy-test.cjs',p.test);
+          let t=fs.readFileSync('siteedit/comparison-test.cjs','utf8');t=t.replace('oldDeviceMonths:6,device:',"oldDeviceMonths:6,oldDeviceMode:'continue',device:");fs.writeFileSync('siteedit/comparison-test.cjs',t);
+          NODE
+          node siteedit/test.cjs
+          node siteedit/campaign-test.cjs
+          node siteedit/billing-test.cjs
+          node siteedit/comparison-test.cjs
+          node siteedit/return-policy-test.cjs
+      - name: Publish verified fix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html siteedit/*test.cjs
+          git diff --cached --quiet || git commit -m 'Return replaced handset in switch month and retain installments for SIM-only'
+          git push
+          gh api --method POST repos/${{ github.repository }}/pages/builds
